@@ -48,7 +48,7 @@ const AdminTournamentTable: React.FC<AdminTournamentTableProps> = ({
             <div className="col-span-2 p-1">{t.location ?? "—"}</div>
             <div className="col-span-2 p-1">{verbalDate(t.event_date ?? "")}</div>
             <div className="col-span-1 p-1">
-              {t.players?.length ?? 0} / {t.max_players ?? "—"}
+              {t.players_count ?? t.players?.length ?? 0} / {t.max_players ?? "—"}
             </div>
             <div className="flex flex-col col-span-2 bg-gray-100 p-1 text-right border-l">
               <Link

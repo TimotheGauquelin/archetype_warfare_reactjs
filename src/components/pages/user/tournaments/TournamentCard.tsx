@@ -27,7 +27,7 @@ interface TournamentCardProps {
 
 const TournamentCard: React.FC<TournamentCardProps> = ({ tournament, to }) => {
   const { t } = useTranslation();
-  const playersCount = tournament.players?.length ?? 0;
+  const playersCount = tournament.players_count ?? tournament.players?.length ?? 0;
   const maxPlayers = tournament.max_players;
   const statusLabel = TOURNAMENT_STATUS(tournament.status as string);
   const cardColorClass = getCardColorClass(tournament.status as string);

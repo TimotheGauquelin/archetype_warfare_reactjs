@@ -63,7 +63,8 @@ const TournamentsPage: React.FC = () => {
   const [tournaments, setTournaments] = useState<Tournament[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [filters, setFilters] = useState<TournamentFilters>(EMPTY_FILTERS);
-  const debouncedName = useDebounce(filters.name, 400);
+  const debouncedName = useDebounce(filters.name.trim(), 400);
+  const debouncedLocation = useDebounce(filters.location.trim(), 400);
   const [seasonBlocks, setSeasonBlocks] = useState<SeasonTournamentBlock[]>([]);
 
   const officialOptions = useMemo(
@@ -137,8 +138,10 @@ const TournamentsPage: React.FC = () => {
   }, [loadSeasonHighlight]);
 
   const filteredTournaments = useMemo(() => {
-    const name = debouncedName.trim().toLowerCase();
-    const location = filters.location.trim().toLowerCase();
+    const name =
+      debouncedName.length >= 2 ? debouncedName.toLowerCase() : "";
+    const location =
+      debouncedLocation.length >= 2 ? debouncedLocation.toLowerCase() : "";
     const date = filters.event_date.trim();
     const official = filters.is_official;
     const phase = filters.phase;
@@ -173,7 +176,7 @@ const TournamentsPage: React.FC = () => {
   }, [
     tournaments,
     debouncedName,
-    filters.location,
+    debouncedLocation,
     filters.event_date,
     filters.is_official,
     filters.phase,

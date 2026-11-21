@@ -469,6 +469,8 @@ export interface Tournament {
   season_id?: number | null;
   /** Incluse sur la liste publique des tournois. */
   season?: { id: number; name: string } | null;
+  /** Nombre de joueurs non droppés (listes allégées). */
+  players_count?: number;
   players?: TournamentPlayer[];
   [key: string]: unknown;
 }

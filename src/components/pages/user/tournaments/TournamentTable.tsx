@@ -131,7 +131,7 @@ const TournamentTable: React.FC<TournamentTableProps> = ({
                       : "col-span-6 tablet:col-span-6 sscreen:col-span-2 p-1.5 tablet:p-2"
                   }
                 >
-                  {tournament.players?.length ?? 0} /{" "}
+                  {tournament.players_count ?? tournament.players?.length ?? 0} /{" "}
                   {tournament.max_players ?? "—"}
                 </div>
                 {showActions && (
