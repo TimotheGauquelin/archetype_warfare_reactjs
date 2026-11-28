@@ -228,3 +228,16 @@ export const updateCardById = async (
   }
   return response.data;
 };
+
+export const deleteCardById = async (cardId: string): Promise<void> => {
+  try {
+    const response = await api_aw.delete(`/cards/${cardId}`);
+    if (response.status !== 200) {
+      throw new Error("Impossible de supprimer la carte");
+    }
+  } catch (error) {
+    const appError = handleApiError(error);
+    logError(appError, "deleteCardById");
+    throw appError;
+  }
+};

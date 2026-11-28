@@ -9,7 +9,7 @@ import AdminCardsFilter from "../../../components/pages/admin/cards/AdminCardsFi
 import AdminCardsPagination from "../../../components/pages/admin/cards/AdminCardsPagination";
 import { getCardTypes } from "../../../services/cardtype";
 import { getAttributes } from "../../../services/attribute";
-import { searchCards } from "../../../services/card";
+import { deleteCardById, searchCards } from "../../../services/card";
 import type { Card, CardSearchCriteria, Pagination } from "../../../types";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -17,6 +17,9 @@ import type { RootState } from "../../../types";
 import usePersistedListPage from "../../../hooks/usePersistedListPage";
 import usePersistedListFilters from "../../../hooks/usePersistedListFilters";
 import { useDebounce } from "@/utils/functions/debounce/useDebounce";
+import { FaTrash } from "react-icons/fa";
+import usePopup from "../../../hooks/usePopup";
+import PopUp from "../../../components/generic/PopUp";
 
 const DEFAULT_CARD_CRITERIA: CardSearchCriteria = {
   name: "",
@@ -76,11 +79,37 @@ const AdminCards = () => {
   const [attributes, setAttributes] = useState<Attribute[]>([]);
   const [databaseUpdateLoader, setDatabaseUpdateLoader] = useState(false);
   const [refresh, setRefresh] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
   const locale = useSelector((state: RootState) => state.locale?.value ?? "fr");
   const debouncedName = useDebounce((criteria.name ?? "").trim(), 450);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const { isOpen, popupConfig, closePopup, showConfirmDialog } = usePopup();
 
   const navigate = useNavigate();
+
+  const handleDeleteCard = (card: Card) => {
+    const cardId = String(card.id);
+    showConfirmDialog({
+      title: "Supprimer la carte",
+      message: `Supprimer définitivement « ${card.name} » ? Les liens decks / banlists associés seront aussi retirés.`,
+      confirmText: "Supprimer",
+      cancelText: "Annuler",
+      onConfirm: () => {
+        setDeletingId(cardId);
+        void deleteCardById(cardId)
+          .then(() => {
+            toast.success(`Carte « ${card.name} » supprimée`);
+            setRefresh(true);
+          })
+          .catch(() => {
+            toast.error("Impossible de supprimer la carte");
+          })
+          .finally(() => {
+            setDeletingId(null);
+          });
+      },
+    });
+  };
 
   const mapApiCardToPayload = (
     card: ApiCard,
@@ -263,29 +292,52 @@ const AdminCards = () => {
           {cards?.length > 0 ? (
             <div className="bg-gray-100 border border-gray-200 rounded p-2 tablet:p-3">
               <div className="grid grid-cols-3 tablet:grid-cols-5 sscreen:grid-cols-8 lscreen:grid-cols-10 gap-1.5 tablet:gap-2">
-                {cards.map((card) => (
-                  <button
-                    type="button"
-                    key={card.id}
-                    className="cursor-pointer hover:opacity-80 transition-opacity text-left min-w-0"
-                    onClick={() => {
-                      navigate(`/admin/cards/${card.id}`);
-                    }}
-                  >
-                    <img
-                      className="w-full rounded aspect-[59/86] object-cover bg-gray-200"
-                      src={card.img_url}
-                      alt={card.name}
-                      loading="lazy"
-                    />
-                    <span
-                      className="text-xs text-gray-700 mt-0.5 block truncate min-w-0"
-                      title={card.name}
+                {cards.map((card) => {
+                  const cardId = String(card.id);
+                  const isDeleting = deletingId === cardId;
+                  return (
+                    <div
+                      key={cardId}
+                      className="group relative text-left min-w-0"
                     >
-                      {card.name}
-                    </span>
-                  </button>
-                ))}
+                      <button
+                        type="button"
+                        className="w-full cursor-pointer hover:opacity-80 transition-opacity text-left min-w-0 disabled:opacity-50"
+                        disabled={isDeleting}
+                        onClick={() => {
+                          navigate(`/admin/cards/${cardId}`);
+                        }}
+                      >
+                        <img
+                          className="w-full rounded aspect-[59/86] object-cover bg-gray-200"
+                          src={card.img_url}
+                          alt={card.name}
+                          loading="lazy"
+                        />
+                        <span
+                          className="text-xs text-gray-700 mt-0.5 block truncate min-w-0"
+                          title={card.name}
+                        >
+                          {card.name}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-150 bg-red-600 hover:bg-red-700 text-white p-1.5 rounded-full shadow disabled:opacity-50"
+                        aria-label={`Supprimer ${card.name}`}
+                        title="Supprimer"
+                        disabled={isDeleting}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleDeleteCard(card);
+                        }}
+                      >
+                        <FaTrash className="w-3 h-3" />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           ) : (
@@ -308,6 +360,16 @@ const AdminCards = () => {
       )}
 
       <ToastContainer />
+      <PopUp
+        isOpen={isOpen}
+        onClose={closePopup}
+        title={popupConfig.title}
+        className={popupConfig.className}
+        showCloseButton={popupConfig.showCloseButton}
+        closeOnBackdropClick={popupConfig.closeOnBackdropClick}
+      >
+        {popupConfig.content}
+      </PopUp>
     </AdminStructure>
   );
 };
