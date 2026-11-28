@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import api_aw from "@/api/api_aw";
+import { findCardByExactName } from "@/services/card";
 import type { Card } from "@/types";
 
 export const cardArtworkUrl = (card: Card): string | null => {
@@ -18,12 +19,18 @@ interface QuizImageCardSearchProps {
   selectedName: string | null;
   onSelect: (artworkUrl: string, cardName: string) => void;
   onClear: () => void;
+  /**
+   * Quiz only: exact name first (FR/EN), then fuzzy name-only (no description).
+   * Leave false for tournois / archétypes.
+   */
+  preferExactMatch?: boolean;
 }
 
 const QuizImageCardSearch = ({
   selectedName,
   onSelect,
   onClear,
+  preferExactMatch = false,
 }: QuizImageCardSearchProps) => {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Card[]>([]);
@@ -40,14 +47,44 @@ const QuizImageCardSearch = ({
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
+        if (preferExactMatch) {
+          const exact = await findCardByExactName(
+            needle,
+            "fr",
+            controller.signal
+          );
+          if (controller.signal.aborted) return;
+          if (exact) {
+            setResults([
+              {
+                id: exact.id,
+                name: exact.name,
+                artwork_url: exact.artwork_url,
+              } as Card,
+            ]);
+            return;
+          }
+        }
+
+        // Fuzzy nécessite ≥ 2 caractères côté API
+        if (needle.length < 2) {
+          setResults([]);
+          return;
+        }
+
         const params = new URLSearchParams({
           size: "15",
           page: "1",
           name: needle,
+          locale: "fr",
         });
+        if (preferExactMatch) {
+          params.set("name_only", "1");
+        }
         const response = await api_aw.get(`/cards/search?${params}`, {
           signal: controller.signal,
         });
+        if (controller.signal.aborted) return;
         setResults((response.data?.data ?? []) as Card[]);
       } catch {
         if (!controller.signal.aborted) setResults([]);
@@ -60,7 +97,7 @@ const QuizImageCardSearch = ({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [query]);
+  }, [query, preferExactMatch]);
 
   if (selectedName) {
     return (

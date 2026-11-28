@@ -1061,6 +1061,7 @@ const AdminQuizQuestionForm: React.FC<AdminQuizQuestionFormProps> = ({
                   </label>
                 ) : (
                   <QuizImageCardSearch
+                    preferExactMatch
                     selectedName={form.imageCardName}
                     onSelect={(artworkUrl, cardName) =>
                       setForm((prev) => ({
@@ -1196,6 +1197,7 @@ const AdminQuizQuestionForm: React.FC<AdminQuizQuestionFormProps> = ({
                     </label>
                   ) : (
                     <QuizImageCardSearch
+                      preferExactMatch
                       selectedName={form.explanationImageCardName}
                       onSelect={(artworkUrl, cardName) =>
                         setForm((prev) => ({

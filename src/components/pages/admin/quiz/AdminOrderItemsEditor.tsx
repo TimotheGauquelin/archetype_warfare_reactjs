@@ -123,6 +123,7 @@ const AdminOrderItemsEditor = ({
             />
           ) : (
             <QuizImageCardSearch
+              preferExactMatch
               selectedName={item.imageCardName}
               onSelect={(artworkUrl, cardName) =>
                 updateItem(index, {

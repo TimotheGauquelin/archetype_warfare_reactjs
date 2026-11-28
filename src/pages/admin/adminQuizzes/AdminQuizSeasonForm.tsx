@@ -340,6 +340,7 @@ const AdminQuizSeasonForm = ({ mode }: AdminQuizSeasonFormProps) => {
                       </label>
                     ) : (
                       <QuizImageCardSearch
+                        preferExactMatch
                         selectedName={imageCardName}
                         onSelect={(artworkUrl, cardName) => {
                           setImageCardName(cardName);
