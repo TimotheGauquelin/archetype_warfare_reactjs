@@ -14,6 +14,7 @@ export interface User {
   isAuthenticated: boolean;
   is_active?: boolean;
   is_banned?: boolean;
+  has_accepted_terms_and_conditions?: boolean;
   biography?: string | null;
   country?: string | null;
   profile_picture_url?: string | null;
@@ -38,6 +39,7 @@ export interface UserForm {
   roles?: string[];
   is_active?: boolean;
   is_banned?: boolean;
+  has_accepted_terms_and_conditions?: boolean;
   send_invite_email?: boolean;
   biography?: string | null;
   country?: string | null;

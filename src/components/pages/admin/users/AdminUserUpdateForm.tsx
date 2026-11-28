@@ -26,6 +26,7 @@ type UpdateFormState = {
   roles: string[];
   is_active: boolean;
   is_banned: boolean;
+  has_accepted_terms_and_conditions: boolean;
   biography: string;
   country: string;
   loved_archetype_id: string;
@@ -40,6 +41,7 @@ const AdminUserUpdateForm = () => {
     roles: [],
     is_active: true,
     is_banned: false,
+    has_accepted_terms_and_conditions: false,
     biography: "",
     country: "",
     loved_archetype_id: "",
@@ -71,6 +73,9 @@ const AdminUserUpdateForm = () => {
           : [],
         is_active: Boolean(user.is_active),
         is_banned: Boolean(user.is_banned),
+        has_accepted_terms_and_conditions: Boolean(
+          user.has_accepted_terms_and_conditions
+        ),
         biography: user.biography ?? "",
         country: user.country ?? "",
         loved_archetype_id:
@@ -103,6 +108,7 @@ const AdminUserUpdateForm = () => {
       roles: form.roles,
       is_active: form.is_active,
       is_banned: form.is_banned,
+      has_accepted_terms_and_conditions: form.has_accepted_terms_and_conditions,
       biography: form.biography.trim() || null,
       country: form.country || null,
       loved_archetype_id: form.loved_archetype_id || null,
@@ -141,11 +147,11 @@ const AdminUserUpdateForm = () => {
   return (
     <div className="space-y-4 max-w-3xl">
       <div className="bg-gray-100 rounded p-2.5 tablet:p-3 flex flex-col gap-2">
-        <div className="flex flex-col tablet:flex-row tablet:justify-between tablet:items-center gap-2">
+        <div className="flex flex-col tablet:flex-row tablet:justify-between tablet:items-start gap-2">
           <h2 className="font-semibold text-base tablet:text-lg text-gray-900">
             Informations générales
           </h2>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap">
             <SwitchInput
               label="Actif"
               attribute="is_active"
@@ -156,6 +162,13 @@ const AdminUserUpdateForm = () => {
             <SwitchInput
               label="Banni"
               attribute="is_banned"
+              data={form}
+              setAction={setForm}
+              displayRow
+            />
+            <SwitchInput
+              label="CGU acceptées"
+              attribute="has_accepted_terms_and_conditions"
               data={form}
               setAction={setForm}
               displayRow

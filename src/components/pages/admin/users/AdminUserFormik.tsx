@@ -22,6 +22,7 @@ type CreateUserForm = UserForm & {
   send_invite_email: boolean;
   is_active: boolean;
   is_banned: boolean;
+  has_accepted_terms_and_conditions: boolean;
   biography: string;
   country: string;
   loved_archetype_id: string;
@@ -37,6 +38,7 @@ const AdminUserFormik = () => {
     send_invite_email: true,
     is_active: true,
     is_banned: false,
+    has_accepted_terms_and_conditions: false,
     biography: "",
     country: "",
     loved_archetype_id: "",
@@ -78,6 +80,7 @@ const AdminUserFormik = () => {
       roles: user.roles,
       is_active: user.is_active,
       is_banned: user.is_banned,
+      has_accepted_terms_and_conditions: user.has_accepted_terms_and_conditions,
       send_invite_email: user.send_invite_email,
       biography: user.biography.trim() || null,
       country: user.country || null,
@@ -97,7 +100,7 @@ const AdminUserFormik = () => {
           <h2 className="font-semibold text-lg text-gray-900">
             Informations générales
           </h2>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <SwitchInput
               label="Actif"
               attribute="is_active"
@@ -108,6 +111,13 @@ const AdminUserFormik = () => {
             <SwitchInput
               label="Banni"
               attribute="is_banned"
+              data={user}
+              setAction={setUser}
+              displayRow
+            />
+            <SwitchInput
+              label="CGU acceptées"
+              attribute="has_accepted_terms_and_conditions"
               data={user}
               setAction={setUser}
               displayRow
