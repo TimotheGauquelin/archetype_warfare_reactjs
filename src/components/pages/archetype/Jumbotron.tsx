@@ -20,7 +20,7 @@ const Jumbotron: React.FC<JumbotronProps> = ({
   return (
     <div className="relative flex min-h-[260px] h-[300px] tablet:h-[400px] sscreen:h-[520px] overflow-visible">
       {/* Desktop uniquement : pas de slider_img en portable */}
-      <div className="hidden sscreen:block absolute inset-0 pointer-events-none overflow-visible">
+      <div className="hidden sscreen:block absolute inset-0 pointer-events-none overflow-visible pb-8">
         <div className="relative h-full w-full max-w-containerSize mx-auto">
           <div className="absolute inset-y-0 left-1/2 w-1/2 overflow-visible">
             <img
