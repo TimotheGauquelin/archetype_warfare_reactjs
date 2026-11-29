@@ -17,10 +17,12 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { FaSearchPlus } from "react-icons/fa";
 import type { QuizPublicQuestion } from "@/services/quiz";
 import QuizQuestionBadges from "@/components/pages/quiz/QuizQuestionBadges";
 import QuizQuestionHint from "@/components/pages/quiz/QuizQuestionHint";
 import QuizExplanationBlock from "@/components/pages/quiz/QuizExplanationBlock";
+import PopUp from "@/components/generic/PopUp";
 import { shuffle } from "@/utils/shuffle";
 import { renderInlineBold } from "@/utils/quiz/renderInlineBold";
 
@@ -44,6 +46,7 @@ interface SortableOrderItemProps {
   index: number;
   disabled: boolean;
   ringClass: string;
+  onPreviewImage?: (imageUrl: string) => void;
 }
 
 const SortableOrderItem = ({
@@ -51,6 +54,7 @@ const SortableOrderItem = ({
   index,
   disabled,
   ringClass,
+  onPreviewImage,
 }: SortableOrderItemProps) => {
   const {
     attributes,
@@ -87,12 +91,29 @@ const SortableOrderItem = ({
           {index + 1}.
         </span>
         {item.imageUrl && (
-          <img
-            src={item.imageUrl}
-            alt=""
-            className="h-16 w-16 object-cover rounded shadow-sm pointer-events-none"
-            draggable={false}
-          />
+          <button
+            type="button"
+            className="relative shrink-0 rounded"
+            onPointerDown={(e) => e.stopPropagation()}
+            onMouseDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onPreviewImage?.(item.imageUrl!);
+            }}
+            aria-label="Aperçu de l'image"
+          >
+            <img
+              src={item.imageUrl}
+              alt=""
+              className="h-16 w-16 object-contain rounded shadow-sm bg-white border border-gray-200"
+              draggable={false}
+            />
+            <span className="absolute bottom-1 right-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/70 text-white pointer-events-none">
+              <FaSearchPlus className="h-2.5 w-2.5" />
+            </span>
+          </button>
         )}
         <span className="font-medium text-gray-900">{item.label}</span>
       </div>
@@ -127,6 +148,7 @@ const OrderQuestion = ({
   const sortingDisabled = Boolean(disabled || hasAnswered);
 
   const [ordered, setOrdered] = useState<OrderItem[]>([]);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -223,12 +245,28 @@ const OrderQuestion = ({
                   index={index}
                   disabled={sortingDisabled}
                   ringClass={ringClass}
+                  onPreviewImage={setPreviewUrl}
                 />
               );
             })}
           </div>
         </SortableContext>
       </DndContext>
+
+      <PopUp
+        isOpen={Boolean(previewUrl)}
+        onClose={() => setPreviewUrl(null)}
+        title="Aperçu"
+        className="max-w-3xl"
+      >
+        {previewUrl && (
+          <img
+            src={previewUrl}
+            alt=""
+            className="max-h-[75vh] w-full object-contain bg-white rounded"
+          />
+        )}
+      </PopUp>
 
       {hasAnswered && (
         <QuizExplanationBlock
