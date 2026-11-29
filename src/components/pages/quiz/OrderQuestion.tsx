@@ -1,5 +1,22 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  rectSortingStrategy,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import type { QuizPublicQuestion } from "@/services/quiz";
 import QuizQuestionBadges from "@/components/pages/quiz/QuizQuestionBadges";
 import QuizQuestionHint from "@/components/pages/quiz/QuizQuestionHint";
@@ -22,6 +39,67 @@ interface OrderQuestionProps {
   onDraftChange?: (draft: { order: string[] } | null) => void;
 };
 
+interface SortableOrderItemProps {
+  item: OrderItem;
+  index: number;
+  disabled: boolean;
+  ringClass: string;
+}
+
+const SortableOrderItem = ({
+  item,
+  index,
+  disabled,
+  ringClass,
+}: SortableOrderItemProps) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
+    id: item.id,
+    disabled,
+  });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    touchAction: disabled ? undefined : ("none" as const),
+    zIndex: isDragging ? 10 : undefined,
+    opacity: isDragging ? 0.9 : undefined,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`rounded-lg bg-white p-3 shadow-md select-none ${
+        !disabled ? "cursor-grab active:cursor-grabbing" : ""
+      } ${ringClass} ${isDragging ? "shadow-lg ring-2 ring-blue-300" : ""}`}
+      {...attributes}
+      {...listeners}
+    >
+      <div className="flex items-center gap-3">
+        <span className="text-sm font-bold text-gray-500 w-6 shrink-0">
+          {index + 1}.
+        </span>
+        {item.imageUrl && (
+          <img
+            src={item.imageUrl}
+            alt=""
+            className="h-16 w-16 object-cover rounded shadow-sm pointer-events-none"
+            draggable={false}
+          />
+        )}
+        <span className="font-medium text-gray-900">{item.label}</span>
+      </div>
+    </div>
+  );
+};
+
 const OrderQuestion = ({
   question,
   disabled,
@@ -31,7 +109,6 @@ const OrderQuestion = ({
   onDraftChange,
 }: OrderQuestionProps) => {
   const { t } = useTranslation();
-  const [dragIndex, setDragIndex] = useState<number | null>(null);
 
   const sourceItems = useMemo((): OrderItem[] => {
     const raw = question.payload.items ?? [];
@@ -47,8 +124,19 @@ const OrderQuestion = ({
     ? (question.userAnswer?.order as string[])
     : null;
   const correctOrder = question.correctPayload?.correctOrder ?? null;
+  const sortingDisabled = Boolean(disabled || hasAnswered);
 
   const [ordered, setOrdered] = useState<OrderItem[]>([]);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      // Évite de bloquer le scroll mobile : drag après un petit mouvement
+      activationConstraint: { distance: 8 },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
 
   useEffect(() => {
     const map = new Map(sourceItems.map((item) => [item.id, item]));
@@ -78,16 +166,22 @@ const OrderQuestion = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [question.id, hasAnswered, answeredOrder?.join(","), correctOrder?.join(",")]);
 
-  const moveItem = (from: number, to: number) => {
-    if (from === to || from < 0 || to < 0 || hasAnswered || disabled) return;
+  const handleDragEnd = (event: DragEndEvent) => {
+    if (sortingDisabled) return;
+    const { active, over } = event;
+    if (!over || active.id === over.id) return;
+
     setOrdered((prev) => {
-      const next = [...prev];
-      const [item] = next.splice(from, 1);
-      next.splice(to, 0, item);
+      const oldIndex = prev.findIndex((item) => item.id === String(active.id));
+      const newIndex = prev.findIndex((item) => item.id === String(over.id));
+      if (oldIndex < 0 || newIndex < 0 || oldIndex === newIndex) return prev;
+      const next = arrayMove(prev, oldIndex, newIndex);
       onDraftChange?.({ order: next.map((entry) => entry.id) });
       return next;
     });
   };
+
+  const itemIds = useMemo(() => ordered.map((item) => item.id), [ordered]);
 
   return (
     <div className="space-y-3">
@@ -108,46 +202,33 @@ const OrderQuestion = ({
         />
       )}
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        {ordered.map((item, index) => (
-          <div
-            key={item.id}
-            draggable={!disabled && !hasAnswered}
-            onDragStart={() => setDragIndex(index)}
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={() => {
-              if (dragIndex === null) return;
-              moveItem(dragIndex, index);
-              setDragIndex(null);
-            }}
-            onDragEnd={() => setDragIndex(null)}
-            className={`rounded-lg bg-white p-3 shadow-md ${
-              !disabled && !hasAnswered ? "cursor-grab active:cursor-grabbing" : ""
-            } ${
-              hasAnswered && correctOrder
-                ? correctOrder[index] === item.id
-                  ? "ring-2 ring-green-400"
-                  : "ring-2 ring-red-300"
-                : ""
-            }`}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-sm font-bold text-gray-500 w-6">
-                {index + 1}.
-              </span>
-              {item.imageUrl && (
-                <img
-                  src={item.imageUrl}
-                  alt=""
-                  className="h-16 w-16 object-cover rounded shadow-sm"
-                  draggable={false}
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
+        <SortableContext items={itemIds} strategy={rectSortingStrategy}>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {ordered.map((item, index) => {
+              const ringClass =
+                hasAnswered && correctOrder
+                  ? correctOrder[index] === item.id
+                    ? "ring-2 ring-green-400"
+                    : "ring-2 ring-red-300"
+                  : "";
+              return (
+                <SortableOrderItem
+                  key={item.id}
+                  item={item}
+                  index={index}
+                  disabled={sortingDisabled}
+                  ringClass={ringClass}
                 />
-              )}
-              <span className="font-medium text-gray-900">{item.label}</span>
-            </div>
+              );
+            })}
           </div>
-        ))}
-      </div>
+        </SortableContext>
+      </DndContext>
 
       {hasAnswered && (
         <QuizExplanationBlock
