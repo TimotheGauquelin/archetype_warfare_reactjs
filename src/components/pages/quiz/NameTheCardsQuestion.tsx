@@ -266,6 +266,7 @@ const NameTheCardsQuestion = ({
                   </div>
                 ) : (
                   <QuizChoiceCardPicker
+                    preferExactMatch
                     label=""
                     value={slot}
                     disabled={disabled}

@@ -220,6 +220,7 @@ const HintLadderQuestion = ({
       ) : (
         <div className="mt-8 space-y-3 rounded-lg border border-slate-200 bg-slate-100 p-4">
           <QuizChoiceCardPicker
+            preferExactMatch
             label={t("quiz.hintLadderAnswerLabel")}
             labelClassName="text-sm font-bold text-gray-900"
             placeholder={t("quiz.hintLadderAnswerPlaceholder")}

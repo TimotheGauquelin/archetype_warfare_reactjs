@@ -305,6 +305,7 @@ const ZoomQuestion = ({
         </div>
       ) : (
         <QuizChoiceCardPicker
+          preferExactMatch
           label={t("quiz.zoomAnswerLabel")}
           value={slot}
           disabled={disabled || timeExpired}

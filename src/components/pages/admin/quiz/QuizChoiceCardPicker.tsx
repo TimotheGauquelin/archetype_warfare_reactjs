@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import api_aw from "@/api/api_aw";
-import type { Card } from "@/types";
+import { findCardByExactName } from "@/services/card";
 
 export type ChoiceCard = {
   text: string;
@@ -16,6 +16,13 @@ export const emptyChoiceCard = (): ChoiceCard => ({
   artworkUrl: null,
 });
 
+type CardSearchHit = {
+  id: string | number;
+  name: string;
+  img_url?: string | null;
+  artwork_url?: string | null;
+};
+
 interface QuizChoiceCardPickerProps {
   value: ChoiceCard;
   onChange: (next: ChoiceCard) => void;
@@ -24,9 +31,10 @@ interface QuizChoiceCardPickerProps {
   placeholder?: string;
   helperText?: string | null;
   disabled?: boolean;
+  preferExactMatch?: boolean;
 }
 
-const artworkOf = (card: Card): string | null => {
+const artworkOf = (card: CardSearchHit): string | null => {
   const fromField =
     typeof card.artwork_url === "string" && card.artwork_url.trim()
       ? card.artwork_url.trim()
@@ -47,9 +55,10 @@ const QuizChoiceCardPicker = ({
   placeholder = "Rechercher une carte puis sélectionner…",
   helperText = "Sélectionnez une carte dans la liste pour valider cette proposition.",
   disabled = false,
+  preferExactMatch = false,
 }: QuizChoiceCardPickerProps) => {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Card[]>([]);
+  const [results, setResults] = useState<CardSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -64,15 +73,38 @@ const QuizChoiceCardPicker = ({
     const timer = window.setTimeout(async () => {
       setLoading(true);
       try {
+        if (preferExactMatch) {
+          const exact = await findCardByExactName(
+            needle,
+            "fr",
+            controller.signal
+          );
+          if (controller.signal.aborted) return;
+          if (exact) {
+            setResults([
+              {
+                id: exact.id,
+                name: exact.name,
+                artwork_url: exact.artwork_url,
+              },
+            ]);
+            return;
+          }
+        }
+
         const params = new URLSearchParams({
           size: "15",
           page: "1",
           name: needle,
+          locale: "fr",
         });
+        if (preferExactMatch) {
+          params.set("name_only", "1");
+        }
         const response = await api_aw.get(`/cards/search?${params}`, {
           signal: controller.signal,
         });
-        setResults((response.data?.data ?? []) as Card[]);
+        setResults((response.data?.data ?? []) as CardSearchHit[]);
       } catch {
         if (!controller.signal.aborted) setResults([]);
       } finally {
@@ -84,9 +116,9 @@ const QuizChoiceCardPicker = ({
       controller.abort();
       window.clearTimeout(timer);
     };
-  }, [query]);
+  }, [query, preferExactMatch]);
 
-  const selectCard = (card: Card) => {
+  const selectCard = (card: CardSearchHit) => {
     onChange({
       text: card.name,
       cardId: String(card.id),
@@ -166,11 +198,13 @@ const QuizChoiceCardPicker = ({
                     className="w-full flex items-center gap-2 px-2 py-1.5 text-left hover:bg-slate-100"
                     onClick={() => selectCard(card)}
                   >
-                    <img
-                      src={artworkOf(card) ?? card.img_url}
-                      alt=""
-                      className="h-10 w-10 object-cover rounded"
-                    />
+                    {(artworkOf(card) ?? card.img_url) && (
+                      <img
+                        src={artworkOf(card) ?? card.img_url ?? undefined}
+                        alt=""
+                        className="h-10 w-10 object-cover rounded"
+                      />
+                    )}
                     <span className="text-sm truncate">{card.name}</span>
                   </button>
                 </li>
