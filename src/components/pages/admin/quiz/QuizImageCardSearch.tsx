@@ -60,7 +60,7 @@ const QuizImageCardSearch = ({
                 id: exact.id,
                 name: exact.name,
                 artwork_url: exact.artwork_url,
-              } as Card,
+              } as unknown as Card,
             ]);
             return;
           }
