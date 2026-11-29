@@ -37,7 +37,7 @@ const AdminBodyHeader: React.FC<AdminBodyHeaderProps> = ({
           </h2>
         )}
       </div>
-      <div className="flex flex-col items-stretch sscreen:items-end gap-1.5 shrink-0">
+      <div className="flex flex-col items-stretch sscreen:items-end gap-1.5 shrink-0 w-full sscreen:w-auto">
         {returnButton && (
           <div
             className="flex items-center gap-0.5 text-sm cursor-pointer hover:text-green-400 self-start sscreen:self-end"
@@ -47,25 +47,25 @@ const AdminBodyHeader: React.FC<AdminBodyHeaderProps> = ({
             <p>Retour</p>
           </div>
         )}
+        {actionButton && (
+          <button
+            type="button"
+            onClick={actionButton}
+            className={`shrink-0 ${actionButtonColor ?? ""}`}
+            disabled={actionButtonDisabled}
+          >
+            {actionButtonText}
+          </button>
+        )}
         {buttonUrl && (
           <Link
             to={buttonUrl}
-            className="h-fit block text-center text-white px-2.5 py-1.5 bg-blue-400 rounded hover:bg-blue-500 font-semibold cursor-pointer text-sm"
+            className="h-fit block text-center w-full sscreen:w-auto text-sm tablet:text-base p-2 rounded text-white bg-blue-400 hover:bg-blue-500 font-bold cursor-pointer"
           >
             {buttonLabel}
           </Link>
         )}
       </div>
-      {actionButton && (
-        <button
-          type="button"
-          onClick={actionButton}
-          className={`shrink-0 ${actionButtonColor ?? ""}`}
-          disabled={actionButtonDisabled}
-        >
-          {actionButtonText}
-        </button>
-      )}
     </div>
   );
 };

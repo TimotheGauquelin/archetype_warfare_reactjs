@@ -1,9 +1,15 @@
 import { useEffect, useState } from "react";
 import api_aw from "@/api/api_aw";
 import { findCardByExactName } from "@/services/card";
-import type { Card } from "@/types";
 
-export const cardArtworkUrl = (card: Card): string | null => {
+/** Résultat de recherche image : l'API renvoie souvent l'id en string. */
+type CardSearchHit = {
+  id: string | number;
+  name: string;
+  artwork_url?: string | null;
+};
+
+export const cardArtworkUrl = (card: CardSearchHit): string | null => {
   const fromField =
     typeof card.artwork_url === "string" && card.artwork_url.trim()
       ? card.artwork_url.trim()
@@ -33,7 +39,7 @@ const QuizImageCardSearch = ({
   preferExactMatch = false,
 }: QuizImageCardSearchProps) => {
   const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Card[]>([]);
+  const [results, setResults] = useState<CardSearchHit[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -60,7 +66,7 @@ const QuizImageCardSearch = ({
                 id: exact.id,
                 name: exact.name,
                 artwork_url: exact.artwork_url,
-              } as unknown as Card,
+              },
             ]);
             return;
           }
@@ -85,7 +91,7 @@ const QuizImageCardSearch = ({
           signal: controller.signal,
         });
         if (controller.signal.aborted) return;
-        setResults((response.data?.data ?? []) as Card[]);
+        setResults((response.data?.data ?? []) as CardSearchHit[]);
       } catch {
         if (!controller.signal.aborted) setResults([]);
       } finally {

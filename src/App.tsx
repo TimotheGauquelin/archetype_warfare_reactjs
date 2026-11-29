@@ -20,6 +20,7 @@ import {
   URL_FRONT_ADMIN_ARCHETYPES,
   URL_FRONT_ADMIN_BANLISTS,
   URL_FRONT_ADMIN_CARDS,
+  URL_FRONT_ADMIN_CARD_ADD,
   URL_FRONT_ADMIN_FILES,
   URL_FRONT_ADMIN_HOME,
   URL_FRONT_ADMIN_USER_ADD,
@@ -131,6 +132,7 @@ const AdminFilesJumbotron = lazy(() => import("./pages/admin/adminFiles/AdminFil
 const AdminFilesIntroductionCard = lazy(() => import("./pages/admin/adminFiles/ArchetypeFileIntroductionCard"));
 const AdminFilesProfileDefaults = lazy(() => import("./pages/admin/adminFiles/AdminFilesProfileDefaults"));
 const AdminCards = lazy(() => import("./pages/admin/adminCards/AdminCards"));
+const AdminCardAdd = lazy(() => import("./pages/admin/adminCards/AdminCardAdd"));
 const AdminCardDetail = lazy(() => import("./pages/admin/adminCards/AdminCardDetail"));
 const AdminOptions = lazy(() => import("./pages/admin/adminOptions/AdminOptions"));
 const AdminTournaments = lazy(() => import("./pages/admin/adminTournaments/adminAllTournaments/AdminTournaments"));
@@ -341,6 +343,9 @@ const AppContent: React.FC = () => {
             />
             <Route element={<PrivateRoute allowedRoles={[ROLE_ADMIN]} />}>
               <Route path={URL_FRONT_ADMIN_CARDS} element={<AdminCards />} />
+            </Route>
+            <Route element={<PrivateRoute allowedRoles={[ROLE_ADMIN]} />}>
+              <Route path={URL_FRONT_ADMIN_CARD_ADD} element={<AdminCardAdd />} />
             </Route>
             <Route element={<PrivateRoute allowedRoles={[ROLE_ADMIN]} />}>
               <Route path={URL_FRONT_ADMIN_CARD_DETAIL} element={<AdminCardDetail />} />

@@ -20,6 +20,7 @@ import { useDebounce } from "@/utils/functions/debounce/useDebounce";
 import { FaTrash } from "react-icons/fa";
 import usePopup from "../../../hooks/usePopup";
 import PopUp from "../../../components/generic/PopUp";
+import { URL_FRONT_ADMIN_CARD_ADD } from "../../../constant/urlsFront";
 
 const DEFAULT_CARD_CRITERIA: CardSearchCriteria = {
   name: "",
@@ -265,6 +266,8 @@ const AdminCards = () => {
       <AdminBodyHeader
         label="Cartes"
         catchphrase="Recherche et vérification de la base de cartes"
+        buttonUrl={URL_FRONT_ADMIN_CARD_ADD}
+        buttonLabel="Créer une carte"
         actionButton={() => {
           updateDatabase();
         }}

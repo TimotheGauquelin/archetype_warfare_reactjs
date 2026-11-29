@@ -94,6 +94,7 @@ export const getAdminTournamentManagePath = (tournamentId: number | string) => `
 export const URL_FRONT_ADMIN_USER_ADD = "/admin/users/add";
 export const URL_FRONT_ADMIN_USER_UPDATE = "/admin/users/update/:userId";
 export const URL_FRONT_ADMIN_CARDS = "/admin/cards";
+export const URL_FRONT_ADMIN_CARD_ADD = "/admin/cards/add";
 export const URL_FRONT_ADMIN_CARD_DETAIL = "/admin/cards/:cardId";
 export const URL_FRONT_ADMIN_QUIZZES = "/admin/quizzes";
 export const URL_FRONT_ADMIN_QUIZ_QUESTIONS = "/admin/quizzes/questions";

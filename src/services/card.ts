@@ -241,3 +241,38 @@ export const deleteCardById = async (cardId: string): Promise<void> => {
     throw appError;
   }
 };
+
+export type CreateCardPayload = {
+  id: string;
+  name: string;
+  name_fr?: string;
+  description?: string | null;
+  description_fr?: string | null;
+  img_url?: string | null;
+  artwork_url?: string | null;
+  level?: number | null;
+  atk?: number | null;
+  def?: number | null;
+  attribute?: string | null;
+  type?: string | null;
+  card_type?: string | null;
+};
+
+export const createCardByAdmin = async (
+  payload: CreateCardPayload
+): Promise<CardDetailResponse> => {
+  try {
+    const response = await api_aw.post<{
+      success: boolean;
+      data: CardDetailResponse;
+    }>("/cards/create", payload);
+    if (response.status !== 201 || !response.data?.data) {
+      throw new Error("Impossible de créer la carte");
+    }
+    return response.data.data;
+  } catch (error) {
+    const appError = handleApiError(error);
+    logError(appError, "createCardByAdmin");
+    throw appError;
+  }
+};
