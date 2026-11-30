@@ -2,6 +2,7 @@
   "nav": {
     "home": "Accueil Archetype Battle",
     "concept": "Concept",
+    "rules": "Règles",
     "archetypes": "Archetypes",
     "banlist": "Banlist",
     "tournaments": "Tournois",
@@ -574,16 +575,128 @@
       "2": {
         "title": "Règle N°2 : Jouez avec une banlist dédiée",
         "desc": "Conçue pour couper court aux abus et aux coûts astronomiques de certaines cartes, la banlist Archetype Battle bannit les cartes trop puissantes ou trop chères"
-      },
-      "3": {
-        "title": "Règle N°3 : Jouez avec une limite d'invocations",
-        "desc": "Un tempo repensé pour des interactions plus fluides et une lecture plus calme du jeu. Le premier tour est limité à 5 invocations puis chaque tour suivant est incrémenté de 1 invocation"
       }
     },
     "visionResult": "Timing, ressources, lecture : le cerveau et l'amusement avant le portefeuille",
+    "rulesFullLink": "Voir les règles complètes du format",
     "ctaTitle": "Prêts à rejoindre l'arène ?",
     "ctaText": "Explorez les archétypes, choisissez votre camp et imposez votre style. Ici, la victoire se gagne par la maîtrise et la réflexion.",
     "ctaButton": "Explorer les archétypes"
+  },
+  "rules": {
+    "deckTitle": "Construction de deck",
+    "deckIntro": "Chaque deck représente un seul camp : un **archétype**.",
+    "deckItems": [
+      "Un deck = un seul **archétype** (pas de mélange comme par exemple Démonforgeron/Miammy).",
+      "Les cartes **génériques** autorisées restent jouables selon la **banlist** du format.",
+      "Certaines cartes d'archétype peuvent être limitées ou interdites sur leur **banlist dédiée**."
+    ],
+    "deckBrowseBefore": "Vous pouvez",
+    "deckCta": "parcourir les archétypes",
+    "deckBrowseAfter": "et trouver celui qui vous correspond.",
+    "deckAccountBody": "Une fois inscrit avec un compte, vous pouvez créer un deck : l'outil n'affiche alors que les cartes de votre **archétype** (et les génériques autorisées), pas celles des autres archétypes.",
+    "deckToolsBody": "Tout est automatisé. Vous pouvez afficher une **main aléatoire**, ou créer une liste pour **CardMarket** afin d'optimiser votre espace de jeu.",
+    "banlistTitle": "Banlist dédiée",
+    "banlistBody": "Le format s'appuie sur une **banlist générique** et des restrictions par archétype, conçues pour limiter les abus, rééquilibrer les duels et réduire la pression du prix des cartes.",
+    "banlistEventsBefore": "Il existe aussi des **banlists spéciales** pour des événements ponctuels. Pour rester informé, suivez régulièrement le site et le",
+    "banlistDiscordLink": "Discord Archetype Battle",
+    "banlistEventsAfter": ".",
+    "banlistBrowseBefore": "Vous pouvez",
+    "banlistCta": "consulter la banlist",
+    "banlistBrowseAfter": "et trouver une carte générique ou des archétypes en ligne.",
+    "seasonTitle": "Saisons et classements",
+    "seasonIntro": "Une saison regroupe **2 circuits indépendants** : le **circuit Tournois** et le **circuit Daily Quiz**. Vous pouvez suivre l'un ou l'autre sans incidence — ou les deux si vous voulez vous amuser davantage. Chaque circuit dispose de son propre classement :",
+    "seasonItems": [
+      "**Circuit Tournois** : points issus des tournois officiels de la saison.",
+      "**Circuit Daily Quiz** : points issus des défis quotidiens de la saison."
+    ],
+    "seasonSpecialTitle": "Saisons exceptionnelles",
+    "seasonSpecialBody": "Une **saison exceptionnelle** est une saison plus courte (par ex. 1 ou 2 semaines) organisée pour célébrer une occasion (Noël, événement spécial, etc.). Elle est __indépendante de la saison principale__ : elle peut avoir ses propres archétypes jouables et une banlist dédiée ou la même que la saison principale, selon les règles de l'événement. Ses circuits Tournois et Daily Quiz sont donc distincts : __les points ne se cumulent pas__ avec ceux de la saison principale.",
+    "rankTitle": "Circuit Tournois et son système de rang",
+    "rankIntro": "Les **paliers de rang** progressent selon vos points de saison dans le **circuit Tournois** :",
+    "rankItems": [
+      "**Novice** — 0 pt (rang de départ)",
+      "**Bronze** — 5 pts (environ 2 matchs gagnés, hors bonus de podium)",
+      "**Argent** — 10 pts (environ 4 matchs gagnés, hors bonus de podium)",
+      "**Or** — 20 pts (environ 7 matchs gagnés, hors bonus de podium)",
+      "**Platine** — 35 pts (environ 12 matchs gagnés, hors bonus de podium)",
+      "**Diamant** — 50 pts (environ 17 matchs gagnés, hors bonus de podium)",
+      "**Master** — 100 pts (environ 34 matchs gagnés, hors bonus de podium)"
+    ],
+    "rankPointsIntro": "Voici **4 façons** de gagner des points :",
+    "rankPointsItems": [
+      "**3 points** pour chaque match remporté lors d'un tournoi officiel",
+      "**5 points** pour le duelliste qui termine à la **1re place** d'un tournoi officiel",
+      "**4 points** pour le duelliste qui termine à la **2e place**",
+      "**3 points** pour le duelliste qui termine à la **3e place**"
+    ],
+    "rankExample": "Exemple d'un tournoi de 4 rondes avec 16 joueurs : si vous gagnez vos 4 rondes et finissez 1er, vous remportez 4 (matchs) × 3 (pts) = **12 pts** + **5 pts** (bonus champion du tournoi) = **17 pts**. Vous passez directement **Rang Argent** si c'est votre premier tournoi !",
+    "rankReset": "Ce système de rang est __remis à zéro à chaque nouvelle saison__.",
+    "tournamentTitle": "Tournois Communautaires et Tournois Officiels",
+    "tournamentIntro": "Deux types de tournois coexistent sur Archetype Battle.",
+    "tournamentCommunityTitle": "Tournois Communautaires",
+    "tournamentCommunityBody": "Ce sont des tournois créés par les joueurs de la communauté. Ils __ne rapportent aucun point__ pour le circuit. L'initiateur du tournoi peut gérer l'événement en **ronde suisse**, indiquer si c'est en lieu physique ou en ligne, etc. (fonctionnalité en cours de création).",
+    "tournamentOfficialTitle": "Tournois Officiels",
+    "tournamentOfficialBody": "Ce sont des tournois créés par l'équipe Archetype Battle. Chaque match gagné rapporte des **points**. Ces points vous permettent de progresser dans le **système de rang**, de devenir **Maître d'un archétype**, de vous démarquer des autres joueurs du même archétype et de gagner des **hauts-faits**. Seuls les decks légaux pour le format et le **pool d'archétypes de la saison** sont acceptés.",
+    "tournamentBrowseBefore": "Vous pouvez",
+    "tournamentCta": "consulter la liste des tournois",
+    "tournamentBrowseAfter": "et trouver le tournoi qui vous correspond.",
+    "freePlayTitle": "Quizz",
+    "freePlayIntro": "Le **Quizz** est un jeu de **5 questions / réponses**. Chaque joueur peut répondre à **5 salves** de questions par jour.",
+    "freePlayBadges": "Chaque question affiche **3 badges** : le **mode de jeu**, la **difficulté** et le **thème**.",
+    "freePlayThemesTitle": "Thèmes disponibles",
+    "freePlayThemeItems": [
+      "**Manga**",
+      "**Anime**",
+      "**Jeu de Cartes**",
+      "**Culture G**",
+      "**Jeu Vidéo**",
+      "**Produits dérivés**"
+    ],
+    "freePlayModesTitle": "Modes de jeu",
+    "freePlayModeItems": [
+      "**QCM** : choisissez la bonne réponse parmi plusieurs propositions.",
+      "**Vrai / Faux** : indiquez si l'affirmation est vraie ou fausse.",
+      "**Dans l'ordre** : réordonnez les propositions dans le bon ordre.",
+      "**Trouvez le nom** : identifiez les monstres numérotés sur une image.",
+      "**Invocateur** : retrouvez les matériaux d'invocation d'une carte.",
+      "**Zoom** : devinez la carte pendant que le zoom s'élargit ; plus vous trouvez tôt, plus vous gagnez de points.",
+      "**Indices** : devinez la carte grâce à des indices progressifs ; révéler un indice plus facile diminue les points gagnés."
+    ],
+    "freePlayDifficultyTitle": "Difficultés",
+    "freePlayDifficultyItems": [
+      "**Facile**",
+      "**Moyen**",
+      "**Difficile**"
+    ],
+    "freePlayBrowseBefore": "Vous pouvez",
+    "freePlayCta": "accéder au quizz",
+    "freePlayBrowseAfter": "et lancer une partie libre.",
+    "quizTitle": "Daily Quiz",
+    "quizIntro": "Le **Daily Quiz** récompense la connaissance et la régularité.",
+    "quizItems": [
+      "Chaque jour, une nouvelle question **inédite** apparaît : elle n'appartient pas encore au pool du quizz libre.",
+      "Chaque question est chronométrée d'au moins **30 secondes** (le délai peut différer selon le mode de jeu et la difficulté).",
+      "Les points obtenus alimentent le classement du **circuit Daily Quiz** de la saison.",
+      "Certaines aides (**indices**) peuvent réduire ou annuler les points de la question."
+    ],
+    "masterTitle": "Maîtres d'archétype",
+    "masterIntro": "Chaque archétype possède son propre **classement de maîtrise**.",
+    "masterItems": [
+      "Les performances en **tournois officiels** avec un archétype alimentent votre place dans ce classement.",
+      "Grimpez pour devenir **Maître de l'archétype** et laisser votre marque sur la communauté. Après un certain nombre de points gagnés avec, vous pouvez gagner un **haut-fait**."
+    ],
+    "featTitle": "Hauts-faits",
+    "featIntro": "Les **hauts-faits** sont des distinctions **permanentes** affichées sur votre profil. Ils récompensent des actions marquantes (tournois, quiz, maîtrise d'archétypes, fidélité…) et restent visibles même après le reset de saison des rangs. Quelques exemples :",
+    "featItems": [
+      "**Compétiteur** : participer à un tournoi officiel.",
+      "**Premier maître** : devenir maître d'un archétype.",
+      "**Rang Or - Circuit Tournoi** : atteindre le palier Or sur le circuit tournois d'une saison."
+    ],
+    "featProfileBefore": "Vous pouvez retrouver la plupart des **rangs** et **hauts-faits** sur votre",
+    "featProfileLink": "page profil",
+    "featProfileAfter": ", à droite.",
+    "featHidden": "Certains hauts-faits sont __cachés__ et doivent être découverts."
   },
   "footer": {
     "legal": "Les informations textuelles et graphiques présentées sur ce site concernant Yu-Gi-Oh! tout comme les images des cartes, les icônes d'attribut, de niveau/rang et de type ainsi que le texte des cartes sont la propriété de 4K Media Inc., une filiale de Konami Digital Entertainment, Inc. Ce site web n'est ni produit, ni approuvé, ni soutenu, ni affilié à 4K Media ou Konami Digital Entertainment.",
@@ -645,6 +758,10 @@
     "concept": {
       "title": "Rejoignez le champ de bataille des archétypes",
       "subtitle": "Une expérience Yu-Gi-Oh! réinventée : plus d'équilibre, plus de stratégie, plus de fun."
+    },
+    "rules": {
+      "title": "Règles et termes du format",
+      "subtitle": "Tout ce qu'il faut savoir pour jouer, progresser et briller sur Archetype Battle."
     },
     "archetypes": {
       "title": "Trouvez votre archétype",
@@ -791,7 +908,7 @@
     "seasonRankingTabQuiz": "Quiz",
     "seasonRankingTabTournament": "Tournois",
     "seasonTournamentRankingTitle": "Classement des joueurs Tournois",
-    "seasonTournamentRankingHint": "Pendant la saison « {{season}} », les tournois officiels se jouent en format suisse. Chaque duel gagné rapporte 3 points au classement de saison ; une défaite n'en rapporte aucun.",
+    "seasonTournamentRankingHint": "Pendant la saison « {{season}} », les tournois officiels se jouent en format suisse. Chaque match gagné rapporte 3 points au classement de saison ; une défaite n'en rapporte aucun.",
     "seasonTournamentRankingHintBonus": "En plus des points de matchs, le podium du tournoi offre un bonus de fin d'événement : +5 points pour la 1re place, +4 points pour la 2e et +3 points pour la 3e.",
     "seasonTournamentRankingEmpty": "Pas encore de points tournoi pour cette saison.",
     "seasonTierTableTitle": "Paliers de rang",

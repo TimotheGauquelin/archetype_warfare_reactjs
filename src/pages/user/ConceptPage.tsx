@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { URL_FRONT_ARCHETYPES } from "../../constant/urlsFront";
+import { URL_FRONT_ARCHETYPES, URL_FRONT_RULES } from "../../constant/urlsFront";
 import RevealOnScroll from "../../components/generic/RevealOnScroll";
 import "../../styles/Archetypes.scss";
 import UserHeroLayout from "./layout";
@@ -23,7 +23,6 @@ const ConceptPage = () => {
     () => [
       { emoji: "🎴", titleKey: "concept.rules.1.title", descKey: "concept.rules.1.desc" },
       { emoji: "🚫", titleKey: "concept.rules.2.title", descKey: "concept.rules.2.desc" },
-      { emoji: "🔥", titleKey: "concept.rules.3.title", descKey: "concept.rules.3.desc" },
     ],
     []
   );
@@ -108,10 +107,16 @@ const ConceptPage = () => {
               </div>
             ))}
           </div>
-          <div className="mt-4 text-center">
+          <div className="mt-4 text-center flex flex-col items-center gap-3">
             <span className="inline-block px-4 py-2 rounded-full bg-green-200 shadow-sm text-green-700 font-bold">
               {t("concept.visionResult")}
             </span>
+            <Link
+              to={URL_FRONT_RULES}
+              className="text-emerald-800 font-semibold underline hover:text-emerald-950"
+            >
+              {t("concept.rulesFullLink")}
+            </Link>
           </div>
         </RevealOnScroll>
         <RevealOnScroll as="section" className="rounded-xl p-6 bg-blue-100 shadow-sm">

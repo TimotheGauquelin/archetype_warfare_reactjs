@@ -15,6 +15,7 @@ import I18nLocaleSync from "./components/I18nLocaleSync";
 import Home from "./pages/Home";
 import {
   URL_FRONT_ABOUT,
+  URL_FRONT_RULES,
   URL_FRONT_ADMIN_ARCHETYPE_ADD_FORM,
   URL_FRONT_ADMIN_ARCHETYPE_UPDATE_FORM,
   URL_FRONT_ADMIN_ARCHETYPES,
@@ -93,6 +94,7 @@ const CookiesAndRgpd = lazy(() => import("./pages/CookiesAndRgpd"));
 const PasswordLostPage = lazy(() => import("./pages/auth/passwordLost/PasswordLostPage"));
 const PasswordReset = lazy(() => import("./pages/auth/passwordReset/PasswordResetPage"));
 const ConceptPage = lazy(() => import("./pages/user/ConceptPage"));
+const RulesPage = lazy(() => import("./pages/user/RulesPage"));
 const BanlistPage = lazy(() => import("./pages/user/banlist/BanlistPage"));
 const RoadMapPage = lazy(() => import("./pages/user/RoadMapPage"));
 const ArchetypesPage = lazy(() => import("./pages/user/archetypesPage/ArchetypesPage"));
@@ -269,6 +271,7 @@ const AppContent: React.FC = () => {
             <Route path={URL_FRONT_ARCHETYPES} element={<ArchetypesPage />} />
             <Route path="/archetype/:slug" element={<ArchetypePage />} />
             <Route path={URL_FRONT_ABOUT} element={<ConceptPage />} />
+            <Route path={URL_FRONT_RULES} element={<RulesPage />} />
             <Route path={URL_FRONT_BANLIST} element={<BanlistPage />} />
             <Route path={URL_FRONT_TOURNAMENTS} element={<TournamentsPage />} />
             <Route path="/tournaments/:id" element={<TournamentDetailPage />} />

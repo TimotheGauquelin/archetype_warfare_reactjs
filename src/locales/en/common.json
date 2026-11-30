@@ -2,6 +2,7 @@
   "nav": {
     "home": "Archetype Battle home",
     "concept": "About",
+    "rules": "Rules",
     "archetypes": "Archetypes",
     "banlist": "Banlist",
     "tournaments": "Tournaments",
@@ -574,16 +575,128 @@
       "2": {
         "title": "Rule #2: Play with a dedicated banlist",
         "desc": "Built to cut short abuses and astronomical card prices, the Archetype Battle banlist bans cards that are too powerful or too expensive"
-      },
-      "3": {
-        "title": "Rule #3: Play with a summon limit",
-        "desc": "A redesigned tempo for smoother interactions and a calmer game read. The first turn is limited to 5 summons, then each following turn increases by 1 summon"
       }
     },
     "visionResult": "Timing, resources, reading: brain and fun before the wallet",
+    "rulesFullLink": "See the full format rules",
     "ctaTitle": "Ready to join the arena?",
     "ctaText": "Explore archetypes, choose your side, and impose your style. Here, victory is earned through mastery and thinking.",
     "ctaButton": "Explore archetypes"
+  },
+  "rules": {
+    "deckTitle": "Deck building",
+    "deckIntro": "Each deck represents a single side: one **archetype**.",
+    "deckItems": [
+      "One deck = one **archetype** (no mixing like Fiendsmith/Yummy).",
+      "Allowed **generic** cards remain playable according to the format **banlist**.",
+      "Some archetype cards may be limited or forbidden on their **dedicated banlist**."
+    ],
+    "deckBrowseBefore": "You can",
+    "deckCta": "browse the archetypes",
+    "deckBrowseAfter": "and find the one that fits you.",
+    "deckAccountBody": "Once you have registered an account, you can create a deck: the tool only shows cards from your **archetype** (plus allowed generics), not cards from other archetypes.",
+    "deckToolsBody": "Everything is automated. You can display a **random hand**, or create a **CardMarket** list to optimize your play space.",
+    "banlistTitle": "Dedicated banlist",
+    "banlistBody": "The format relies on a **generic banlist** plus per-archetype restrictions, designed to curb abuse, rebalance duels and reduce pressure from expensive cards.",
+    "banlistEventsBefore": "There are also **special banlists** for one-off events. To stay up to date, follow the site regularly and the",
+    "banlistDiscordLink": "Archetype Battle Discord",
+    "banlistEventsAfter": ".",
+    "banlistBrowseBefore": "You can",
+    "banlistCta": "browse the banlist",
+    "banlistBrowseAfter": "and find a generic card or archetypes online.",
+    "seasonTitle": "Seasons and rankings",
+    "seasonIntro": "A season includes **2 independent circuits**: the **Tournament circuit** and the **Daily Quiz circuit**. You can follow either without affecting the other — or both if you want more fun. Each circuit has its own ranking:",
+    "seasonItems": [
+      "**Tournament circuit**: points from official season tournaments.",
+      "**Daily Quiz circuit**: points from the season's daily challenges."
+    ],
+    "seasonSpecialTitle": "Special seasons",
+    "seasonSpecialBody": "A **special season** is a shorter season (e.g. 1 or 2 weeks) organized to celebrate an occasion (Christmas, a special event, etc.). It is __independent from the main season__: it may have its own playable archetypes, and either a dedicated banlist or the same one as the main season, depending on the event rules. Its Tournament and Daily Quiz circuits are therefore separate: __points do not stack__ with those of the main season.",
+    "rankTitle": "Tournament circuit and its rank system",
+    "rankIntro": "**Rank tiers** progress according to your season points in the **Tournament circuit**:",
+    "rankItems": [
+      "**Novice** — 0 pt (starting rank)",
+      "**Bronze** — 5 pts (about 2 matches won, excluding podium bonuses)",
+      "**Silver** — 10 pts (about 4 matches won, excluding podium bonuses)",
+      "**Gold** — 20 pts (about 7 matches won, excluding podium bonuses)",
+      "**Platinum** — 35 pts (about 12 matches won, excluding podium bonuses)",
+      "**Diamond** — 50 pts (about 17 matches won, excluding podium bonuses)",
+      "**Master** — 100 pts (about 34 matches won, excluding podium bonuses)"
+    ],
+    "rankPointsIntro": "Here are **4 ways** to earn points:",
+    "rankPointsItems": [
+      "**3 points** for each match won in an official tournament",
+      "**5 points** for the duelist who finishes **1st** in an official tournament",
+      "**4 points** for the duelist who finishes **2nd**",
+      "**3 points** for the duelist who finishes **3rd**"
+    ],
+    "rankExample": "Example of a 4-round tournament with 16 players: if you win all 4 rounds and finish 1st, you earn 4 (matches) × 3 (pts) = **12 pts** + **5 pts** (tournament champion bonus) = **17 pts**. You jump straight to **Silver Rank** if this is your first tournament!",
+    "rankReset": "This rank system is __reset at the start of each new season__.",
+    "tournamentTitle": "Community Tournaments and Official Tournaments",
+    "tournamentIntro": "Two types of tournaments coexist on Archetype Battle.",
+    "tournamentCommunityTitle": "Community Tournaments",
+    "tournamentCommunityBody": "These are tournaments created by community players. They __award no points__ for the circuit. The tournament host can run the event in **Swiss rounds**, set whether it is online or at a venue, and more (feature currently in development).",
+    "tournamentOfficialTitle": "Official Tournaments",
+    "tournamentOfficialBody": "These are tournaments created by the Archetype Battle team. Each match won awards **points**. Those points help you progress in the **rank system**, become **Master of an archetype**, stand out among players of the same archetype, and unlock **achievements**. Only decks legal for the format and the **season archetype pool** are accepted.",
+    "tournamentBrowseBefore": "You can",
+    "tournamentCta": "browse the tournament list",
+    "tournamentBrowseAfter": "and find the tournament that suits you.",
+    "freePlayTitle": "Quiz",
+    "freePlayIntro": "The **Quiz** is a **5-question** game. Each player can play **5 rounds** per day.",
+    "freePlayBadges": "Each question shows **3 badges**: **game mode**, **difficulty** and **theme**.",
+    "freePlayThemesTitle": "Available themes",
+    "freePlayThemeItems": [
+      "**Manga**",
+      "**Anime**",
+      "**Card Game**",
+      "**General Culture**",
+      "**Video Games**",
+      "**Merchandise**"
+    ],
+    "freePlayModesTitle": "Game modes",
+    "freePlayModeItems": [
+      "**MCQ**: choose the correct answer among several options.",
+      "**True / False**: say whether the statement is true or false.",
+      "**In order**: reorder the propositions correctly.",
+      "**Name the cards**: identify the numbered monsters on an image.",
+      "**Summoner**: find the summon materials of a card.",
+      "**Zoom**: guess the card as the zoom widens; the earlier you find it, the more points you earn.",
+      "**Hints**: guess the card from progressive hints; revealing an easier hint lowers the points you can earn."
+    ],
+    "freePlayDifficultyTitle": "Difficulties",
+    "freePlayDifficultyItems": [
+      "**Easy**",
+      "**Medium**",
+      "**Hard**"
+    ],
+    "freePlayBrowseBefore": "You can",
+    "freePlayCta": "go to the quiz",
+    "freePlayBrowseAfter": "and start a free play round.",
+    "quizTitle": "Daily Quiz",
+    "quizIntro": "The **Daily Quiz** rewards knowledge and consistency.",
+    "quizItems": [
+      "Each day, a brand-new **original** question appears: it is not yet part of the free quiz pool.",
+      "Each question is timed for at least **30 seconds** (the timer may vary by game mode and difficulty).",
+      "Points earned feed the **Daily Quiz circuit** ranking for the season.",
+      "Some aids (**hints**) may reduce or cancel the points for that question."
+    ],
+    "masterTitle": "Archetype masters",
+    "masterIntro": "Each archetype has its own **mastery ranking**.",
+    "masterItems": [
+      "Performances in **official tournaments** with an archetype feed your place in that ranking.",
+      "Climb to become **Master of the archetype** and leave your mark on the community. After earning enough points with it, you can unlock an **achievement**."
+    ],
+    "featTitle": "Achievements",
+    "featIntro": "**Achievements** are **permanent** distinctions shown on your profile. They reward standout actions (tournaments, quizzes, archetype mastery, loyalty…) and remain visible even after season ranks reset. A few examples:",
+    "featItems": [
+      "**Competitor**: enter an official tournament.",
+      "**First master**: become master of an archetype.",
+      "**Gold Rank - Tournament Circuit**: reach the Gold tier on a season's tournament circuit."
+    ],
+    "featProfileBefore": "You can find most **ranks** and **achievements** on your",
+    "featProfileLink": "profile page",
+    "featProfileAfter": ", on the right.",
+    "featHidden": "Some achievements are __hidden__ and must be discovered."
   },
   "footer": {
     "legal": "The textual and graphical information presented on this website regarding Yu-Gi-Oh!, as well as card images, attribute, level/rank and type icons, and card text, are the property of 4K Media Inc., a subsidiary of Konami Digital Entertainment, Inc. This website is not produced, endorsed, supported, or affiliated with 4K Media or Konami Digital Entertainment.",
@@ -645,6 +758,10 @@
     "concept": {
       "title": "Join the archetype battlefield",
       "subtitle": "A reinvented Yu-Gi-Oh! experience: more balance, more strategy, more fun."
+    },
+    "rules": {
+      "title": "Rules and terms of the format",
+      "subtitle": "Everything you need to know to play, progress and shine on Archetype Battle."
     },
     "archetypes": {
       "title": "Find your archetype",
@@ -791,7 +908,7 @@
     "seasonRankingTabQuiz": "Quiz",
     "seasonRankingTabTournament": "Tournaments",
     "seasonTournamentRankingTitle": "Tournament ranking",
-    "seasonTournamentRankingHint": "During the “{{season}}” season, official tournaments use a Swiss format. Each won duel awards 3 points to the season ranking; a loss awards none.",
+    "seasonTournamentRankingHint": "During the “{{season}}” season, official tournaments use a Swiss format. Each won match awards 3 points to the season ranking; a loss awards none.",
     "seasonTournamentRankingHintBonus": "On top of match points, the tournament podium grants an end-of-event bonus: +5 points for 1st place, +4 for 2nd and +3 for 3rd.",
     "seasonTournamentRankingEmpty": "No tournament points for this season yet.",
     "seasonTierTableTitle": "Rank tiers",

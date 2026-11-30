@@ -6,6 +6,7 @@ export const URL_FRONT_CGU = "/cgu";
 export const URL_FRONT_COOKIES_RGPD = "/cookies-rgpd";
 export const URL_FRONT_DISCORD_CALLBACK = "/login/discord/callback";
 export const URL_FRONT_ABOUT = "/about";
+export const URL_FRONT_RULES = "/rules";
 export const URL_FRONT_PASSWORD_LOST = "/password-lost";
 export const URL_FRONT_PASSWORD_RESET = "/password-reset/:resetToken";
 export const URL_FRONT_ARCHETYPES = "/archetypes";
