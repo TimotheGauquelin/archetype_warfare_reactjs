@@ -32,6 +32,7 @@ const DEFAULT_CARD_CRITERIA: CardSearchCriteria = {
   max_def: undefined,
   attribute: "",
   missing_fr: false,
+  without_archetype: false,
 };
 
 interface ApiCard {
@@ -238,7 +239,8 @@ const AdminCards = () => {
       criteria.attribute,
       signal,
       Boolean(criteria.missing_fr),
-      locale
+      locale,
+      Boolean(criteria.without_archetype)
     );
     setRefresh(false);
 
@@ -255,6 +257,7 @@ const AdminCards = () => {
     criteria.max_def,
     criteria.attribute,
     criteria.missing_fr,
+    criteria.without_archetype,
     page,
     size,
     refresh,

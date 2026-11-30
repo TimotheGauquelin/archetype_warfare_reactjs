@@ -290,6 +290,8 @@ export interface CardSearchCriteria {
   attribute?: string;
   /** Admin cards : n’afficher que les cartes sans traduction FR. */
   missing_fr?: boolean;
+  /** Admin cards : n’afficher que les cartes hors archétype. */
+  without_archetype?: boolean;
 }
 
 // Types pour les decks

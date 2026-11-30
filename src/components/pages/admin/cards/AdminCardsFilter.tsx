@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { FaLanguage, FaTrash } from "react-icons/fa";
+import { FaLanguage, FaObjectUngroup, FaTrash } from "react-icons/fa";
 import usePopup from "../../../../hooks/usePopup";
 import PopUp from "../../../generic/PopUp";
 import { Input } from "../../../generic/form/input/Input";
@@ -45,7 +45,7 @@ const AdminCardsFilter: React.FC<AdminCardsFilterProps> = ({
   const isFrench = i18n.language?.startsWith("fr");
   const { isOpen, popupConfig, closePopup, showConfirmDialog } = usePopup();
   const [displayGeneralActions, setDisplayGeneralActions] = useState(
-    Boolean(criteria.missing_fr)
+    Boolean(criteria.missing_fr) || Boolean(criteria.without_archetype)
   );
 
   const filterData = criteria as FilterForm;
@@ -128,6 +128,15 @@ const AdminCardsFilter: React.FC<AdminCardsFilterProps> = ({
     setCriteria((prev) => ({
       ...prev,
       missing_fr: !prev.missing_fr,
+      page: 1,
+    }));
+    onPageReset?.();
+  };
+
+  const toggleWithoutArchetype = () => {
+    setCriteria((prev) => ({
+      ...prev,
+      without_archetype: !prev.without_archetype,
       page: 1,
     }));
     onPageReset?.();
@@ -278,19 +287,34 @@ const AdminCardsFilter: React.FC<AdminCardsFilterProps> = ({
       {displayGeneralActions && showGeneralActionsToggle && (
         <div className="flex flex-wrap bg-white border border-gray-200 rounded-lg p-2 mt-2 gap-2">
           {showTranslationFilter && (
-            <button
-              type="button"
-              className={`flex items-center p-1 rounded font-semibold text-sm ${
-                criteria.missing_fr
-                  ? "bg-indigo-100 hover:bg-indigo-200 text-indigo-700"
-                  : "bg-gray-100 hover:bg-gray-200 text-gray-700"
-              }`}
-              onClick={toggleMissingFr}
-              aria-pressed={Boolean(criteria.missing_fr)}
-            >
-              <FaLanguage className="mr-2 shrink-0" />
-              {t("filters.missingFr")}
-            </button>
+            <>
+              <button
+                type="button"
+                className={`flex items-center p-1 rounded font-semibold text-sm ${
+                  criteria.missing_fr
+                    ? "bg-indigo-100 hover:bg-indigo-200 text-indigo-700"
+                    : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                }`}
+                onClick={toggleMissingFr}
+                aria-pressed={Boolean(criteria.missing_fr)}
+              >
+                <FaLanguage className="mr-2 shrink-0" />
+                {t("filters.missingFr")}
+              </button>
+              <button
+                type="button"
+                className={`flex items-center p-1 rounded font-semibold text-sm ${
+                  criteria.without_archetype
+                    ? "bg-amber-100 hover:bg-amber-200 text-amber-800"
+                    : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                }`}
+                onClick={toggleWithoutArchetype}
+                aria-pressed={Boolean(criteria.without_archetype)}
+              >
+                <FaObjectUngroup className="mr-2 shrink-0" />
+                {t("filters.withoutArchetype")}
+              </button>
+            </>
           )}
           {onClearAllDeckCards && (
             <button
