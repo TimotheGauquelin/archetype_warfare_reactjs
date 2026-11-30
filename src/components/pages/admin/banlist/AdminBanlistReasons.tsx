@@ -100,10 +100,7 @@ const AdminBanlistReasons = () => {
   return (
     <section className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm space-y-4">
       <div>
-        <h2 className="text-base font-semibold text-gray-900">Raisons de banlist</h2>
-        <p className="text-sm text-gray-500">
-          Motifs réutilisables (logo, label, texte) assignables aux cartes restreintes.
-        </p>
+        <h2 className="text-xl font-semibold text-gray-900">Raisons de banlist</h2>
       </div>
 
       <div className="grid grid-cols-1 tablet:grid-cols-2 gap-4">
@@ -122,7 +119,7 @@ const AdminBanlistReasons = () => {
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Slug / id (optionnel)
+              Slug
             </label>
             <input
               className="w-full p-2 border border-gray-300 rounded-md"
@@ -132,7 +129,7 @@ const AdminBanlistReasons = () => {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Texte</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
             <textarea
               className="w-full p-2 border border-gray-300 rounded-md resize-none"
               rows={3}
@@ -205,7 +202,7 @@ const AdminBanlistReasons = () => {
                     <div className="font-semibold text-gray-900">
                       {reason.label}{" "}
                       <span className="text-xs font-normal text-gray-400">
-                        #{reason.id} · {reason.slug}
+                        {reason.slug}
                       </span>
                     </div>
                     <p className="text-sm text-gray-600 line-clamp-2">{reason.text}</p>
