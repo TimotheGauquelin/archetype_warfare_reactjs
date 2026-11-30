@@ -488,7 +488,8 @@
     "generalActions": "General actions",
     "noType": "-- No Type --",
     "noAttribute": "-- No Attribute --",
-    "missingFr": "No FR text (EN ref.)"
+    "missingFr": "No FR text (EN ref.)",
+    "withoutArchetype": "Show non-archetype cards"
   },
   "matchmaking": {
     "round": "Round {{number}}",
@@ -531,7 +532,7 @@
     "allCards": "All cards ({{count}})",
     "noCards": "There are no cards in this archetype.",
     "masters": "Archetype masters",
-    "noMasters": "No masters yet — place in an official tournament with this archetype!",
+    "noMasters": "No masters yet. Place in an official tournament with this archetype, win at least 1pt and become a master!",
     "masterColRank": "Rank",
     "masterColPlayer": "Player",
     "masterColPoints": "Points",
@@ -588,7 +589,57 @@
     "legal": "The textual and graphical information presented on this website regarding Yu-Gi-Oh!, as well as card images, attribute, level/rank and type icons, and card text, are the property of 4K Media Inc., a subsidiary of Konami Digital Entertainment, Inc. This website is not produced, endorsed, supported, or affiliated with 4K Media or Konami Digital Entertainment.",
     "copyright": "Remaining content - © 2025 -{{year}} Archetype Battle",
     "tagline": "Made with passion for duelists",
-    "cguLink": "Legal notice / Terms"
+    "cguLink": "Legal notice & Terms",
+    "cookiesRgpdLink": "Cookies & GDPR"
+  },
+  "cookiesRgpd": {
+    "title": "Cookies & GDPR",
+    "intro": "This page covers the privacy policy, cookies and GDPR-related rights for the Archetype Warfare website.",
+    "seeTermsBefore": "For legal notices and terms of use, see the",
+    "seeTermsAfter": " page.",
+    "rgpdTitle": "1. Personal data (GDPR)",
+    "dataIntro": "The site collects the following personal data when creating and using an account:",
+    "dataItems": [
+      "Email address",
+      "Password (stored in a secure, encrypted form)",
+      "Username",
+      "Profile picture (if any)",
+      "Optional profile data (e.g. country, bio)",
+      "Service usage data (decks, tournament registrations, results, quizzes, etc.)",
+      "Technical identifiers related to third-party authentication (e.g. Discord), if used",
+      "Technical information about devices and browsers used"
+    ],
+    "purposeTitle": "Purpose",
+    "purposeIntro": "Account data is used to:",
+    "purposeItems": [
+      "Allow users to create and manage their account",
+      "Provide the service features (decks, tournaments, standings, quizzes, etc.)",
+      "Ensure security, moderation and proper technical operation of the site"
+    ],
+    "legalTitle": "Legal basis",
+    "legalBody": "Processing required to create and manage the account and to provide requested features is based on performance of the service. Site security and abuse prevention are based on the publisher's legitimate interest. No personalized advertising or online payment is offered at this time; no advertising consent is therefore collected for that purpose.",
+    "retentionTitle": "Data retention",
+    "retentionItems": [
+      "Data is retained for as long as the user account remains active",
+      "After prolonged inactivity (12 months without signing in), the account may be automatically deleted",
+      "After account deletion, data is permanently deleted after a 120-day cooling-off period needed to handle potential disputes"
+    ],
+    "rightsTitle": "User rights",
+    "rightsIntro": "Under the GDPR, each user has:",
+    "rightsItems": [
+      "The right of access, rectification, erasure and data portability",
+      "The right to restrict processing and to object, under the conditions set by law",
+      "The right to withdraw consent at any time where processing is based on consent"
+    ],
+    "rightsContact": "To exercise these rights, email us at: timothegauquelin@gmail.com. You may also lodge a complaint with the CNIL (or your local supervisory authority).",
+    "thirdTitle": "Transfers to third parties",
+    "thirdBody": "Data required to operate the site may be processed by technical providers (hosting, email, third-party authentication, file storage). No advertising provider (Google AdSense) or online payment provider (Stripe Checkout or equivalent) is used at this time. If such services are added later, this page will be updated and appropriate consent collection will be implemented where required.",
+    "cookiesTitle": "2. Cookies and trackers",
+    "cookiesBody": "The site uses cookies or technical storage required for the requested services, including session management and some functional preferences. Strictly necessary trackers do not require prior consent. No third-party advertising or ad measurement is deployed at this time.",
+    "statsTitle": "3. Statistics",
+    "statsBody": "The site may collect visit statistics to improve its operation and content. When these statistics are anonymous, they do not personally identify visitors.",
+    "contactTitle": "4. Contact",
+    "contactBody": "For any request about privacy, cookies or GDPR, contact us at: timothegauquelin@gmail.com."
   },
   "hero": {
     "concept": {
@@ -626,11 +677,11 @@
     "discover": "Discover"
   },
   "terms": {
-    "title": "Legal notice, terms of use and privacy policy",
+    "title": "Legal notice and terms of use",
     "back": "Back",
     "lastUpdated": "Last updated:",
     "lastUpdatedDate": "November 4, 2026",
-    "intro": "These legal notices, terms of use and privacy policy apply to the Archetype Warfare website.",
+    "intro": "These legal notices and terms of use apply to the Archetype Warfare website.",
     "s1Title": "1. Site publisher",
     "s1Body": "The Archetype Warfare website is published by an individual. Pursuant to Article 6, III-2 of French Act No. 2004-575 of 21 June 2004 (LCEN), the publisher's full identity is made available to judicial authorities through the site host.",
     "s1ContactLabel": "Contact email:",
@@ -642,65 +693,27 @@
     "s2HostNote": "Technical services required to run the site (application hosting, database, file storage) may be operated through providers linked to this infrastructure.",
     "s3Title": "3. Intellectual property",
     "s3Body": "Editorial content and software elements of Archetype Warfare are protected unless otherwise stated. Site-specific graphic elements (logo, design, etc.) are protected by copyright. Any reproduction without prior authorization is prohibited. Yu-Gi-Oh! and related elements are the property of Konami Digital Entertainment / 4K Media Inc. Archetype Warfare is not produced, endorsed, supported, or affiliated with Konami or 4K Media.",
-    "s4Title": "4. Personal data",
-    "s4Intro": "The site collects the following personal data when creating and using an account:",
-    "s4DataItems": [
-      "Email address",
-      "Password (stored in a secure, encrypted form)",
-      "Username",
-      "Profile picture (if any)",
-      "Optional profile data (e.g. country, bio)",
-      "Service usage data (decks, tournament registrations, results, quizzes, etc.)",
-      "Technical identifiers related to third-party authentication (e.g. Discord), if used",
-      "Technical information about devices and browsers used"
-    ],
-    "s4PurposeTitle": "Purpose",
-    "s4PurposeIntro": "Account data is used to:",
-    "s4PurposeItems": [
-      "Allow users to create and manage their account",
-      "Provide the service features (decks, tournaments, standings, quizzes, etc.)",
-      "Ensure security, moderation and proper technical operation of the site"
-    ],
-    "s4LegalTitle": "Legal basis",
-    "s4LegalBody": "Processing required to create and manage the account and to provide requested features is based on performance of the service. Site security and abuse prevention are based on the publisher's legitimate interest. No personalized advertising or online payment is offered at this time; no advertising consent is therefore collected for that purpose.",
-    "s4RetentionTitle": "Data retention",
-    "s4RetentionItems": [
-      "Data is retained for as long as the user account remains active",
-      "After prolonged inactivity (12 months without signing in), the account may be automatically deleted",
-      "After account deletion, data is permanently deleted after a 120-day cooling-off period needed to handle potential disputes"
-    ],
-    "s4RightsTitle": "User rights",
-    "s4RightsIntro": "Under the GDPR, each user has:",
-    "s4RightsItems": [
-      "The right of access, rectification, erasure and data portability",
-      "The right to restrict processing and to object, under the conditions set by law",
-      "The right to withdraw consent at any time where processing is based on consent"
-    ],
-    "s4RightsContact": "To exercise these rights, email us at: timothegauquelin@gmail.com. You may also lodge a complaint with the CNIL (or your local supervisory authority).",
-    "s4ThirdTitle": "Transfers to third parties",
-    "s4ThirdBody": "Data required to operate the site may be processed by technical providers (hosting, email, third-party authentication, file storage). No advertising provider (Google AdSense) or online payment provider (Stripe Checkout or equivalent) is used at this time. If such services are added later, this page will be updated and appropriate consent collection will be implemented where required.",
-    "s5Title": "5. Cookies and trackers",
-    "s5Body": "The site uses cookies or technical storage required for the requested services, including session management and some functional preferences. Strictly necessary trackers do not require prior consent. No third-party advertising or ad measurement is deployed at this time.",
-    "s6Title": "6. Statistics",
-    "s6Body": "The site may collect visit statistics to improve its operation and content. When these statistics are anonymous, they do not personally identify visitors.",
-    "s7Title": "7. Acceptable use and moderation",
-    "s7Intro": "You agree not to:",
-    "s7Items": [
+    "privacyTitle": "4. Personal data, cookies and GDPR",
+    "privacyBodyBefore": "Details about personal data, cookies and GDPR are available on the",
+    "privacyBodyAfter": " page.",
+    "s4Title": "5. Acceptable use and moderation",
+    "s4Intro": "You agree not to:",
+    "s4Items": [
       "Use the service for illegal or unauthorized purposes",
       "Violate intellectual property rights",
       "Publish offensive, hateful, defamatory or inappropriate content",
       "Attempt to disrupt or compromise the security of the service",
       "Use bots or automated scripts without authorization"
     ],
-    "s7Moderation": "Any content that breaches French law or these terms may be moderated or removed without notice. Accounts may be restricted in case of abuse.",
-    "s8Title": "8. Cards, translations and image sources",
-    "s8Body": "Yu-Gi-Oh! card information and images shown on the site belong to KONAMI and their rights holders. They are displayed for informational and community purposes. Any translations of cards not yet official in a given territory are temporary and may change. If you are a rights holder and want an image removed or a credit updated, contact us at timothegauquelin@gmail.com.",
-    "s9Title": "9. Limitation of liability",
-    "s9Body": "Archetype Warfare is provided \"as is\" without warranty of any kind. The publisher shall not be liable for any direct, indirect, incidental or consequential damages arising from use of the service.",
-    "s10Title": "10. Changes",
-    "s10Body": "We reserve the right to amend these notices at any time. Changes take effect when published on the site. Users are responsible for reviewing them regularly.",
-    "s11Title": "11. Contact",
-    "s11Body": "For any request about these legal notices, terms of use or privacy, contact us at: timothegauquelin@gmail.com."
+    "s4Moderation": "Any content that breaches French law or these terms may be moderated or removed without notice. Accounts may be restricted in case of abuse.",
+    "s5Title": "6. Cards, translations and image sources",
+    "s5Body": "Yu-Gi-Oh! card information and images shown on the site belong to KONAMI and their rights holders. They are displayed for informational and community purposes. Any translations of cards not yet official in a given territory are temporary and may change. If you are a rights holder and want an image removed or a credit updated, contact us at timothegauquelin@gmail.com.",
+    "s6Title": "7. Limitation of liability",
+    "s6Body": "Archetype Warfare is provided \"as is\" without warranty of any kind. The publisher shall not be liable for any direct, indirect, incidental or consequential damages arising from use of the service.",
+    "s7Title": "8. Changes",
+    "s7Body": "We reserve the right to amend these notices at any time. Changes take effect when published on the site. Users are responsible for reviewing them regularly.",
+    "s8Title": "9. Contact",
+    "s8Body": "For any request about these legal notices or terms of use, contact us at: timothegauquelin@gmail.com."
   },
   "roadmap": {
     "pageTitle": "Roadmap 2026-2027",

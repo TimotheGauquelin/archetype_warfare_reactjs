@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { DISCORD_URL, TWITCH_URL } from "@/utils/const/extraLink";
-import { URL_FRONT_CGU } from "@/constant/urlsFront";
+import { URL_FRONT_CGU, URL_FRONT_COOKIES_RGPD } from "@/constant/urlsFront";
 import { currentYear } from "@/utils/date/currentYear";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -20,12 +20,23 @@ const Footer: React.FC = () => {
             <p className="text-gray-700 text-xs tablet:text-sm">
               {t("footer.copyright", { year: currentYear })}
             </p>
-            <Link
-              to={URL_FRONT_CGU}
-              className="text-gray-700 text-xs tablet:text-sm underline hover:text-gray-900"
-            >
-              {t("footer.cguLink")}
-            </Link>
+            <p className="text-gray-700 text-xs tablet:text-sm">
+              <Link
+                to={URL_FRONT_CGU}
+                className="underline hover:text-gray-900"
+              >
+                {t("footer.cguLink")}
+              </Link>
+              <span className="mx-1.5 text-gray-400" aria-hidden>
+                /
+              </span>
+              <Link
+                to={URL_FRONT_COOKIES_RGPD}
+                className="underline hover:text-gray-900"
+              >
+                {t("footer.cookiesRgpdLink")}
+              </Link>
+            </p>
           </div>
           <p className="text-gray-700 text-xs tablet:text-sm leading-snug order-3 sscreen:order-2">
             {t("footer.tagline")}

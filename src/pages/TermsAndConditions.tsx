@@ -1,21 +1,13 @@
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "../components/generic/header/Header";
 import Footer from "../components/generic/footer/Footer";
+import { URL_FRONT_COOKIES_RGPD } from "@/constant/urlsFront";
 
 const TermsAndConditions = () => {
   const { t } = useTranslation();
 
-  const s4DataItems = t("terms.s4DataItems", { returnObjects: true }) as string[];
-  const s4PurposeItems = t("terms.s4PurposeItems", {
-    returnObjects: true,
-  }) as string[];
-  const s4RetentionItems = t("terms.s4RetentionItems", {
-    returnObjects: true,
-  }) as string[];
-  const s4RightsItems = t("terms.s4RightsItems", {
-    returnObjects: true,
-  }) as string[];
-  const s7Items = t("terms.s7Items", { returnObjects: true }) as string[];
+  const s4Items = t("terms.s4Items", { returnObjects: true }) as string[];
 
   return (
     <div>
@@ -74,50 +66,30 @@ const TermsAndConditions = () => {
 
           <section>
             <h2 className="text-2xl font-semibold mb-3 text-gray-800">
+              {t("terms.privacyTitle")}
+            </h2>
+            <p className="text-gray-700">
+              {t("terms.privacyBodyBefore")}{" "}
+              <Link
+                to={URL_FRONT_COOKIES_RGPD}
+                className="text-blue-700 hover:underline"
+              >
+                {t("footer.cookiesRgpdLink")}
+              </Link>
+              {t("terms.privacyBodyAfter")}
+            </p>
+          </section>
+
+          <section>
+            <h2 className="text-2xl font-semibold mb-3 text-gray-800">
               {t("terms.s4Title")}
             </h2>
             <p className="text-gray-700 mb-2">{t("terms.s4Intro")}</p>
-            <ul className="list-disc pl-6 space-y-1 text-gray-700 mb-4">
-              {Array.isArray(s4DataItems) &&
-                s4DataItems.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">
-              {t("terms.s4PurposeTitle")}
-            </h3>
-            <p className="text-gray-700 mb-2">{t("terms.s4PurposeIntro")}</p>
-            <ul className="list-disc pl-6 space-y-1 text-gray-700 mb-4">
-              {Array.isArray(s4PurposeItems) &&
-                s4PurposeItems.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">
-              {t("terms.s4LegalTitle")}
-            </h3>
-            <p className="text-gray-700 mb-4">{t("terms.s4LegalBody")}</p>
-
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">
-              {t("terms.s4RetentionTitle")}
-            </h3>
-            <ul className="list-disc pl-6 space-y-1 text-gray-700 mb-4">
-              {Array.isArray(s4RetentionItems) &&
-                s4RetentionItems.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">
-              {t("terms.s4RightsTitle")}
-            </h3>
-            <p className="text-gray-700 mb-2">{t("terms.s4RightsIntro")}</p>
             <ul className="list-disc pl-6 space-y-1 text-gray-700 mb-2">
-              {Array.isArray(s4RightsItems) &&
-                s4RightsItems.map((item) => <li key={item}>{item}</li>)}
+              {Array.isArray(s4Items) &&
+                s4Items.map((item) => <li key={item}>{item}</li>)}
             </ul>
-            <p className="text-gray-700 mb-4">{t("terms.s4RightsContact")}</p>
-
-            <h3 className="text-xl font-semibold mb-2 text-gray-800">
-              {t("terms.s4ThirdTitle")}
-            </h3>
-            <p className="text-gray-700">{t("terms.s4ThirdBody")}</p>
+            <p className="text-gray-700">{t("terms.s4Moderation")}</p>
           </section>
 
           <section>
@@ -138,12 +110,7 @@ const TermsAndConditions = () => {
             <h2 className="text-2xl font-semibold mb-3 text-gray-800">
               {t("terms.s7Title")}
             </h2>
-            <p className="text-gray-700 mb-2">{t("terms.s7Intro")}</p>
-            <ul className="list-disc pl-6 space-y-1 text-gray-700 mb-2">
-              {Array.isArray(s7Items) &&
-                s7Items.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <p className="text-gray-700">{t("terms.s7Moderation")}</p>
+            <p className="text-gray-700">{t("terms.s7Body")}</p>
           </section>
 
           <section>
@@ -151,27 +118,6 @@ const TermsAndConditions = () => {
               {t("terms.s8Title")}
             </h2>
             <p className="text-gray-700">{t("terms.s8Body")}</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-3 text-gray-800">
-              {t("terms.s9Title")}
-            </h2>
-            <p className="text-gray-700">{t("terms.s9Body")}</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-3 text-gray-800">
-              {t("terms.s10Title")}
-            </h2>
-            <p className="text-gray-700">{t("terms.s10Body")}</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-3 text-gray-800">
-              {t("terms.s11Title")}
-            </h2>
-            <p className="text-gray-700">{t("terms.s11Body")}</p>
           </section>
         </div>
       </div>

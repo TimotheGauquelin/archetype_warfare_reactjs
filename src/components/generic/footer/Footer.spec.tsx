@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Footer from "./Footer";
 import { TWITCH_URL, DISCORD_URL } from "@/utils/const/extraLink";
-import { URL_FRONT_CGU } from "@/constant/urlsFront";
+import { URL_FRONT_CGU, URL_FRONT_COOKIES_RGPD } from "@/constant/urlsFront";
 
 const renderFooter = () =>
   render(
@@ -42,6 +42,14 @@ describe("Footer", () => {
         name: /Mentions légales \/ CGU/i,
       });
       expect(cguLink).toHaveAttribute("href", URL_FRONT_CGU);
+    });
+
+    it("renders a link to the Cookies and RGPD page", () => {
+      renderFooter();
+      const cookiesLink = screen.getByRole("link", {
+        name: /Cookies et RGPD/i,
+      });
+      expect(cookiesLink).toHaveAttribute("href", URL_FRONT_COOKIES_RGPD);
     });
   });
 

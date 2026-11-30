@@ -34,6 +34,7 @@ import {
   URL_FRONT_REGISTER,
   URL_FRONT_TERMS_AND_CONDITIONS,
   URL_FRONT_CGU,
+  URL_FRONT_COOKIES_RGPD,
   URL_FRONT_MY_PROFILE,
   URL_FRONT_PASSWORD_LOST,
   URL_FRONT_PASSWORD_RESET,
@@ -88,6 +89,7 @@ const LoginPage = lazy(() => import("./pages/auth/login/LoginPage"));
 const DiscordCallbackPage = lazy(() => import("./pages/auth/login/DiscordCallbackPage"));
 const RegisterPage = lazy(() => import("./pages/auth/register/RegisterPage"));
 const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const CookiesAndRgpd = lazy(() => import("./pages/CookiesAndRgpd"));
 const PasswordLostPage = lazy(() => import("./pages/auth/passwordLost/PasswordLostPage"));
 const PasswordReset = lazy(() => import("./pages/auth/passwordReset/PasswordResetPage"));
 const ConceptPage = lazy(() => import("./pages/user/ConceptPage"));
@@ -263,6 +265,7 @@ const AppContent: React.FC = () => {
             />
             <Route path={URL_FRONT_TERMS_AND_CONDITIONS} element={<TermsAndConditions />} />
             <Route path={URL_FRONT_CGU} element={<TermsAndConditions />} />
+            <Route path={URL_FRONT_COOKIES_RGPD} element={<CookiesAndRgpd />} />
             <Route path={URL_FRONT_ARCHETYPES} element={<ArchetypesPage />} />
             <Route path="/archetype/:slug" element={<ArchetypePage />} />
             <Route path={URL_FRONT_ABOUT} element={<ConceptPage />} />
