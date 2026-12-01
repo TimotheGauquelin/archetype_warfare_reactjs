@@ -333,7 +333,7 @@ const QuizSeasonRankingPage = () => {
                           {t("quiz.seasonPlayableArchetypesSelection")}
                         </p>
                       ) : null}
-                      <ul className="grid grid-cols-9 gap-2">
+                      <ul className="grid grid-cols-3 tablet:grid-cols-6 sscreen:grid-cols-9 gap-2">
                         {visiblePlayable.map((archetype) => {
                           const raw = archetype.cardImgUrl?.trim();
                           const src = raw
@@ -344,7 +344,7 @@ const QuizSeasonRankingPage = () => {
                             slug: archetype.slug,
                           });
                           const tileClass =
-                            "flex min-w-0 flex-col items-center justify-start gap-1 rounded-md bg-white p-1 border border-gray-200";
+                            "flex min-w-0 w-full flex-col items-center justify-start gap-1 rounded-md bg-white p-1 border border-gray-200 overflow-hidden";
                           const content = (
                             <>
                               <img
@@ -365,7 +365,7 @@ const QuizSeasonRankingPage = () => {
                                 }}
                               />
                               <span
-                                className="w-full text-center text-[10px] leading-tight text-gray-700 truncate"
+                                className="block w-full min-w-0 text-center text-[10px] leading-tight text-gray-700 truncate"
                                 title={archetype.name}
                               >
                                 {archetype.name}

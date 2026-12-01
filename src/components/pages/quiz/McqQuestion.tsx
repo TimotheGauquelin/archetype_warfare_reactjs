@@ -3,6 +3,8 @@ import type { QuizMcqChoice, QuizPublicQuestion } from "@/services/quiz";
 import QuizQuestionBadges from "@/components/pages/quiz/QuizQuestionBadges";
 import QuizQuestionHint from "@/components/pages/quiz/QuizQuestionHint";
 import QuizExplanationBlock from "@/components/pages/quiz/QuizExplanationBlock";
+import QuizImagePreviewButton from "@/components/pages/quiz/QuizImagePreviewButton";
+import PopUp from "@/components/generic/PopUp";
 import { shuffle } from "@/utils/shuffle";
 import { renderInlineBold } from "@/utils/quiz/renderInlineBold";
 
@@ -57,6 +59,7 @@ const McqQuestion = ({
   const [pendingOriginalIndex, setPendingOriginalIndex] = useState<number | null>(
     null
   );
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const correctIndex = question.correctPayload?.correctIndex;
   const imageSrc = question.imageUrl?.trim() || DEFAULT_QUESTION_ARTWORK;
   const hasChoiceArtworks = shuffledChoices.some((c) => Boolean(c.artworkUrl));
@@ -132,10 +135,10 @@ const McqQuestion = ({
             >
               <div className="flex items-center gap-3">
                 {choice.artworkUrl && (
-                  <img
+                  <QuizImagePreviewButton
                     src={choice.artworkUrl}
-                    alt=""
-                    className="h-20 w-20 shrink-0 rounded object-cover border border-gray-200"
+                    onPreview={setPreviewUrl}
+                    imgClassName="h-20 w-20 shrink-0 rounded object-cover border border-gray-200"
                   />
                 )}
                 <div className="min-w-0">
@@ -149,6 +152,21 @@ const McqQuestion = ({
           );
         })}
       </div>
+
+      <PopUp
+        isOpen={Boolean(previewUrl)}
+        onClose={() => setPreviewUrl(null)}
+        title="Aperçu"
+        className="max-w-3xl"
+      >
+        {previewUrl && (
+          <img
+            src={previewUrl}
+            alt=""
+            className="max-h-[75vh] w-full object-contain bg-white rounded"
+          />
+        )}
+      </PopUp>
 
       {hasAnswered && (
         <QuizExplanationBlock
