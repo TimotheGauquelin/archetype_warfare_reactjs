@@ -40,6 +40,7 @@ export const URL_BACK_LOGIN = "/authenticate/login"
 export const URL_BACK_AUTH_ME = "/authenticate/me"
 export const URL_BACK_LOGOUT = "/authenticate/logout"
 export const URL_BACK_REGISTER = "/authenticate/register";
+export const URL_BACK_DISCORD_EXCHANGE = "/authenticate/discord/exchange";
 export const URL_BACK_DISCORD_AUTH = (params?: { locale?: string; acceptedTerms?: boolean }) => {
   const search = new URLSearchParams();
   if (params?.locale) search.set("locale", params.locale);

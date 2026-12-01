@@ -1,6 +1,7 @@
 import api_aw from "../api/api_aw";
 import {
   URL_BACK_AUTH_ME,
+  URL_BACK_DISCORD_EXCHANGE,
   URL_BACK_LOGIN,
   URL_BACK_LOGOUT,
   URL_BACK_REGISTER,
@@ -13,7 +14,7 @@ import { handleApiError, getErrorMessage, logError } from "../utils/errorHandler
 import type { AppDispatch } from "../redux/store";
 import type { NavigateFunction } from "react-router-dom";
 import type { SetStateCallback, SetErrorMessageCallback } from "../types";
-import { clearSessionToken } from "@/utils/auth/sessionToken";
+import { clearSessionToken, getSessionToken } from "@/utils/auth/sessionToken";
 
 export interface LoginResult {
   error?: string;
@@ -29,7 +30,8 @@ type AuthUserPayload = {
 function dispatchAuthUser(
   dispatch: AppDispatch,
   user: AuthUserPayload,
-  expiresAt?: number | null
+  expiresAt?: number | null,
+  token?: string | null
 ): void {
   dispatch(
     setUser({
@@ -38,7 +40,8 @@ function dispatchAuthUser(
       username: user.username ?? null,
       email: user.email ?? "",
       roles: user.roles ?? [],
-      token: null,
+      // Conserve un Bearer existant (sessionStorage) si le serveur n'en renvoie pas.
+      token: token ?? getSessionToken(),
       expiresAt: expiresAt ?? null,
     })
   );
@@ -59,7 +62,8 @@ export const logIn = async (
       dispatchAuthUser(
         dispatch,
         response.data.user as AuthUserPayload,
-        response.data.expiresAt as number | null | undefined
+        response.data.expiresAt as number | null | undefined,
+        typeof response.data.token === "string" ? response.data.token : null
       );
       navigate(URL_FRONT_HOME);
       return {};
@@ -83,16 +87,48 @@ export const logIn = async (
   }
 };
 
-/** Restaure la session via cookie httpOnly. */
+/** Restaure la session via cookie httpOnly et/ou Bearer (sessionStorage). */
 export const fetchAuthMe = async (dispatch: AppDispatch): Promise<boolean> => {
   try {
     const response = await api_aw.get(URL_BACK_AUTH_ME);
     if (response.status === 200 && response.data?.user) {
-      dispatchAuthUser(dispatch, response.data.user as AuthUserPayload);
+      dispatchAuthUser(
+        dispatch,
+        response.data.user as AuthUserPayload,
+        null,
+        getSessionToken()
+      );
       return true;
     }
     return false;
   } catch {
+    clearSessionToken();
+    dispatch(clearUser());
+    return false;
+  }
+};
+
+/** Échange le ticket Discord (?exchange=) contre user + JWT Bearer. */
+export const exchangeDiscordCode = async (
+  dispatch: AppDispatch,
+  exchangeCode: string
+): Promise<boolean> => {
+  try {
+    const response = await api_aw.post(URL_BACK_DISCORD_EXCHANGE, {
+      code: exchangeCode,
+    });
+    if (response.status === 200 && response.data?.user && response.data?.token) {
+      dispatchAuthUser(
+        dispatch,
+        response.data.user as AuthUserPayload,
+        response.data.expiresAt as number | null | undefined,
+        String(response.data.token)
+      );
+      return true;
+    }
+    return false;
+  } catch (error) {
+    logError(handleApiError(error), "exchangeDiscordCode");
     clearSessionToken();
     dispatch(clearUser());
     return false;

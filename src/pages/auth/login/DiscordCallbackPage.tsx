@@ -6,7 +6,7 @@ import type { AppDispatch } from "@/redux/store";
 import { URL_FRONT_HOME, URL_FRONT_LOGIN } from "@/constant/urlsFront";
 import ErrorText from "@/components/generic/ErrorText";
 import Button from "@/components/generic/buttons/classicButton/Button";
-import { fetchAuthMe } from "@/services/auth";
+import { exchangeDiscordCode, fetchAuthMe } from "@/services/auth";
 
 const DiscordCallbackPage = () => {
   const { t } = useTranslation();
@@ -20,6 +20,8 @@ const DiscordCallbackPage = () => {
   const pending = searchParams.get("pending");
   const error = searchParams.get("error");
   const infoMessage = searchParams.get("message");
+  const exchange = searchParams.get("exchange");
+  /** Ancien flux (?auth=1) : tentative cookie uniquement. */
   const authOk = searchParams.get("auth") === "1";
 
   const statusText = useMemo(() => {
@@ -41,7 +43,7 @@ const DiscordCallbackPage = () => {
       return;
     }
 
-    if (!authOk) {
+    if (!exchange && !authOk) {
       setIsError(true);
       setMessage(t("auth.discordMissingToken"));
       return;
@@ -50,7 +52,9 @@ const DiscordCallbackPage = () => {
     let cancelled = false;
     setIsConnecting(true);
     void (async () => {
-      const ok = await fetchAuthMe(dispatch);
+      const ok = exchange
+        ? await exchangeDiscordCode(dispatch, exchange)
+        : await fetchAuthMe(dispatch);
       if (cancelled) return;
       if (ok) {
         navigate(URL_FRONT_HOME, { replace: true });
@@ -64,7 +68,7 @@ const DiscordCallbackPage = () => {
     return () => {
       cancelled = true;
     };
-  }, [authOk, pending, error, infoMessage, dispatch, navigate, t]);
+  }, [authOk, exchange, pending, error, infoMessage, dispatch, navigate, t]);
 
   if (isConnecting && !error && !pending) {
     return (
