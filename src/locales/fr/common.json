@@ -280,7 +280,8 @@
       "deck": "Decks",
       "quiz": "Quiz",
       "loyalty": "Ancienneté",
-      "season": "Saison"
+      "season": "Saison",
+      "secret": "Secrets"
     },
     "rankingQuizTitle": "Daily Quiz — Par saison",
     "rankingQuizTotal": "Total : {{count}} pts",
@@ -782,6 +783,10 @@
     "roadmap": {
       "title": "RoadMap",
       "subtitle": "Evolution du projet Archetype Battle"
+    },
+    "djinn": {
+      "title": "L'antre secrète",
+      "subtitle": "Quelque chose de mystérieux se cache dans cette antre.."
     }
   },
   "home": {
@@ -830,7 +835,29 @@
     "s7Title": "8. Modifications",
     "s7Body": "Nous nous réservons le droit de modifier les présentes mentions à tout moment. Les modifications prennent effet dès leur publication sur le site. Il appartient à l'utilisateur de les consulter régulièrement.",
     "s8Title": "9. Contact",
-    "s8Body": "Pour toute demande relative à ces mentions légales ou conditions d'utilisation, contactez-nous à : timothegauquelin@gmail.com."
+    "s8Body": "Pour toute demande relative à ces mentions légales ou conditions d'utilisation, contactez-nous à : timothegauquelin@gmail.com.",
+    "djinnWhisper": "Entrer dans l'antre !"
+  },
+  "djinn": {
+    "title": "La Jinn le Génie Mystique de la Lampe",
+    "lampAlt": "Lampe ancienne",
+    "introShackled": "Bonjour étranger. Il semblerait que tu ais trouvé mon antre secrète. Sois-en félicité. Tu dois me libérer pour que je puisse écouter des secrets.",
+    "introFreed": "Bonjour {{name}}, l'antre t'accueille les bras ouverts. Tu penses connaitre un code secret ? Murmure-le moi ici.",
+    "introChance3": "Je t'offre 3 chances aujourd'hui. Saisis-les bien !",
+    "introChance2": "Tu as encore le droit à 2 chances",
+    "introChance1": "C'est ton dernier voeux !",
+    "introChance0": "Tu as épuisé toutes tes chances. Reviens demain.",
+    "codePlaceholder": "Entre ton secret…",
+    "submit": "Murmurer au génie",
+    "submitting": "Murmure en cours…",
+    "attemptsLoading": "Chargement des essais…",
+    "wrongCode": "La Jinn ne répond pas. Mauvais code.",
+    "quotaExceeded": "Plus d'essais aujourd'hui. Reviens demain.",
+    "alreadyOwned": "La Jinn a déjà entendu ce secret. Un haut-fait caché t'a été accordé",
+    "alreadyLiberated": "La Jinn est déjà libre.",
+    "successFallback": "La Jinn a entendu ton appel.",
+    "medalUnlocked": "Haut-fait débloqué : {{title}}",
+    "seeProfile": "Voir mon profil"
   },
   "roadmap": {
     "pageTitle": "RoadMap 2026-2027",
@@ -888,7 +915,7 @@
     "seasonPodiumHint": "Classement de « {{season}} » (somme des scores du défi du jour)",
     "seasonQuizPlayersHintPast": "Pour cette saison annexe « {{season}} », vous avez été {{count}} joueurs. Merci d'avoir participé !",
     "seasonQuizPlayersHintActive": "Pour cette saison annexe « {{season}} », vous êtes {{count}} joueurs. Merci de participer et bonne chance à tous !",
-    "seasonPodiumEmpty": "Pas encore de classement pour cette saison — soyez le premier !",
+    "seasonPodiumEmpty": "Pas encore de classement pour cette saison. Soyez le premier !",
     "seasonPodiumSeeAll": "Voir le classement complet",
     "seasonPodiumScore": "{{score}} pt(s) · {{attempts}} tentative(s)",
     "seasonPodiumColRank": "Rang",

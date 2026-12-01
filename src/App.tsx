@@ -36,6 +36,7 @@ import {
   URL_FRONT_TERMS_AND_CONDITIONS,
   URL_FRONT_CGU,
   URL_FRONT_COOKIES_RGPD,
+  URL_FRONT_DJINN,
   URL_FRONT_MY_PROFILE,
   URL_FRONT_PASSWORD_LOST,
   URL_FRONT_PASSWORD_RESET,
@@ -95,6 +96,7 @@ const PasswordLostPage = lazy(() => import("./pages/auth/passwordLost/PasswordLo
 const PasswordReset = lazy(() => import("./pages/auth/passwordReset/PasswordResetPage"));
 const ConceptPage = lazy(() => import("./pages/user/ConceptPage"));
 const RulesPage = lazy(() => import("./pages/user/RulesPage"));
+const DjinnPage = lazy(() => import("./pages/user/DjinnPage"));
 const BanlistPage = lazy(() => import("./pages/user/banlist/BanlistPage"));
 const RoadMapPage = lazy(() => import("./pages/user/RoadMapPage"));
 const ArchetypesPage = lazy(() => import("./pages/user/archetypesPage/ArchetypesPage"));
@@ -272,6 +274,7 @@ const AppContent: React.FC = () => {
             <Route path="/archetype/:slug" element={<ArchetypePage />} />
             <Route path={URL_FRONT_ABOUT} element={<ConceptPage />} />
             <Route path={URL_FRONT_RULES} element={<RulesPage />} />
+            <Route path={URL_FRONT_DJINN} element={<DjinnPage />} />
             <Route path={URL_FRONT_BANLIST} element={<BanlistPage />} />
             <Route path={URL_FRONT_TOURNAMENTS} element={<TournamentsPage />} />
             <Route path="/tournaments/:id" element={<TournamentDetailPage />} />

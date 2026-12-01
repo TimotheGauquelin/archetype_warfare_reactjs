@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Header from "../components/generic/header/Header";
 import Footer from "../components/generic/footer/Footer";
-import { URL_FRONT_COOKIES_RGPD } from "@/constant/urlsFront";
+import { URL_FRONT_COOKIES_RGPD, URL_FRONT_DJINN } from "@/constant/urlsFront";
 
 const TermsAndConditions = () => {
   const { t } = useTranslation();
@@ -119,6 +119,15 @@ const TermsAndConditions = () => {
             </h2>
             <p className="text-gray-700">{t("terms.s8Body")}</p>
           </section>
+
+          <div className="mt-10 flex justify-end">
+            <Link
+              to={URL_FRONT_DJINN}
+              className="text-[10px] leading-none text-gray-400 no-underline hover:no-underline hover:text-gray-400 focus:outline-none cursor-default"
+            >
+              {t("terms.djinnWhisper")}
+            </Link>
+          </div>
         </div>
       </div>
       <Footer />

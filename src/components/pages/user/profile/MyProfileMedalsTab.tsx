@@ -10,7 +10,15 @@ import {
 } from "@/services/medal";
 import NoItemMessage from "@/components/generic/NoItemMessage";
 
-const categoryOrder = ["archetype", "tournament", "deck", "quiz", "loyalty"];
+const categoryOrder = [
+  "archetype",
+  "tournament",
+  "deck",
+  "quiz",
+  "loyalty",
+  "season",
+  "secret",
+];
 
 type MyProfileMedalsTabProps = {
   /** Sans bordure/onglet externe (carte profil). */

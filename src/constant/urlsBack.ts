@@ -294,3 +294,6 @@ export const URL_BACK_MEDALS_ME = `/medals/me`;
 export const URL_BACK_MEDALS_ME_SYNC = `/medals/me/sync`;
 export const URL_BACK_MEDALS_USER = (userId: number | string) =>
   `/medals/users/${userId}`;
+
+export const URL_BACK_SECRET_CODES_QUOTA = `/secret-codes/quota`;
+export const URL_BACK_SECRET_CODES_REDEEM = `/secret-codes/redeem`;

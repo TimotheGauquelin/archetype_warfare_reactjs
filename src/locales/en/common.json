@@ -280,7 +280,8 @@
       "deck": "Decks",
       "quiz": "Quiz",
       "loyalty": "Loyalty",
-      "season": "Season"
+      "season": "Season",
+      "secret": "Secrets"
     },
     "rankingQuizTitle": "Daily Quiz — By season",
     "rankingQuizTotal": "Total: {{count}} pts",
@@ -782,6 +783,10 @@
     "roadmap": {
       "title": "Roadmap",
       "subtitle": "Evolution of the Archetype Battle project"
+    },
+    "djinn": {
+      "title": "The Secret Lair",
+      "subtitle": "Something mysterious is hidden in this lair.."
     }
   },
   "home": {
@@ -819,7 +824,7 @@
       "Use the service for illegal or unauthorized purposes",
       "Violate intellectual property rights",
       "Publish offensive, hateful, defamatory or inappropriate content",
-      "Attempt to disrupt or compromise the security of the service",
+      "Attempt to disrupt or compromise the security of the ser vice",
       "Use bots or automated scripts without authorization"
     ],
     "s4Moderation": "Any content that breaches French law or these terms may be moderated or removed without notice. Accounts may be restricted in case of abuse.",
@@ -830,7 +835,29 @@
     "s7Title": "8. Changes",
     "s7Body": "We reserve the right to amend these notices at any time. Changes take effect when published on the site. Users are responsible for reviewing them regularly.",
     "s8Title": "9. Contact",
-    "s8Body": "For any request about these legal notices or terms of use, contact us at: timothegauquelin@gmail.com."
+    "s8Body": "For any request about these legal notices or terms of use, contact us at: timothegauquelin@gmail.com.",
+    "djinnWhisper": "Enter the lair!"
+  },
+  "djinn": {
+    "title": "La Jinn the Mystical Genie of the Lamp",
+    "lampAlt": "Ancient lamp",
+    "introShackled": "Hello, stranger. It seems you have found my secret lair. Be congratulated. You must free me before I can hear any secrets",
+    "introFreed": "Hello {{name}}, the lair welcomes you with open arms. Do you think you know a secret code? Whisper it to me here.",
+    "introChance3": "I offer you 3 chances today. Seize them well!",
+    "introChance2": "You still have 2 chances left",
+    "introChance1": "This is your last wish!",
+    "introChance0": "No chances left today. Come back tomorrow.",
+    "codePlaceholder": "Enter your secret…",
+    "submit": "Whisper to the genie",
+    "submitting": "Whispering…",
+    "attemptsLoading": "Loading attempts…",
+    "wrongCode": "La Jinn does not answer. Wrong code.",
+    "quotaExceeded": "No attempts left today. Come back tomorrow.",
+    "alreadyOwned": "La Jinn has already heard this secret. A hidden feat was granted to you",
+    "alreadyLiberated": "La Jinn is already free.",
+    "successFallback": "La Jinn heard your call.",
+    "medalUnlocked": "Feat unlocked: {{title}}",
+    "seeProfile": "View my profile"
   },
   "roadmap": {
     "pageTitle": "Roadmap 2026-2027",
@@ -888,7 +915,7 @@
     "seasonPodiumHint": "Ranking for “{{season}}” (sum of daily challenge scores)",
     "seasonQuizPlayersHintPast": "For this side season “{{season}}”, you were {{count}} players. Thank you for taking part!",
     "seasonQuizPlayersHintActive": "For this side season “{{season}}”, you are {{count}} players. Thanks for joining and good luck to everyone!",
-    "seasonPodiumEmpty": "No ranking yet for this season — be the first!",
+    "seasonPodiumEmpty": "No ranking yet for this season. Be the first!",
     "seasonPodiumSeeAll": "View full ranking",
     "seasonPodiumScore": "{{score}} pt(s) · {{attempts}} attempt(s)",
     "seasonPodiumColRank": "Rank",
