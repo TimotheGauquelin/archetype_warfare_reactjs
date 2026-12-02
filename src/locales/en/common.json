@@ -54,6 +54,7 @@
     "acceptTermsLink": "terms and conditions",
     "acceptTermsSuffix": "of the site",
     "registerSuccess": "Registration successful! You will receive an email when your account is activated",
+    "registerSuccessActive": "Registration successful! Your account is active, you can log in",
     "registerError": "An error occurred during registration. Please try again",
     "genericError": "An error occurred.",
     "passwordLostTitle": "Forgot password?",
@@ -579,12 +580,17 @@
       }
     },
     "visionResult": "Timing, resources, reading: brain and fun before the wallet",
-    "rulesFullLink": "See the full format rules",
+    "rulesFullLinkBefore": "To learn more about Archetype Battle terms and how the site works, head to the",
+    "rulesFullLink": "Glossary",
     "ctaTitle": "Ready to join the arena?",
     "ctaText": "Explore archetypes, choose your side, and impose your style. Here, victory is earned through mastery and thinking.",
     "ctaButton": "Explore archetypes"
   },
   "rules": {
+    "archetypeTitle": "Archetype",
+    "archetypeIntro": "An **archetype** is a family of cards that share **synergy**. Very often they share a **common name** or are treated as such (example: **The Phantom Knights** almost only use Phantom Knights cards, such as *The Phantom Knights of Ancient Cloak* or *Phantom Knights' Fog Blade*) and a **shared play strategy** (The Phantom Knights focus on Xyz Summons and banishing cards from the Graveyard to activate effects).",
+    "archetypeException": "In some cases, an archetype may not share a common name, but still share a common strategy (the **Apophis** archetype includes Apophis, Serket and Temple of the Kings cards, and revolves around **field control** with its Trap cards).",
+    "archetypeBattleBody": "In **Archetype Battle**, a card can belong to an archetype for several reasons. The first, as above: a **common word** or a **shared strategy**. The second can come from **lore continuity** and **complementary synergy**. Example: the **Tri-Brigade** archetype includes *Fallen of Albaz* because those cards are part of the Fallen / Virtuous lore, **and**, without being intrusive, Albaz can Summon *Rindbrumm*, a monster linked to Tri-Brigade without being a Tri-Brigade itself.",
     "deckTitle": "Deck building",
     "deckIntro": "Each deck represents a single side: one **archetype**.",
     "deckItems": [
@@ -761,7 +767,7 @@
       "subtitle": "A reinvented Yu-Gi-Oh! experience: more balance, more strategy, more fun."
     },
     "rules": {
-      "title": "Rules and terms of the format",
+      "title": "Glossary",
       "subtitle": "Everything you need to know to play, progress and shine on Archetype Battle."
     },
     "archetypes": {

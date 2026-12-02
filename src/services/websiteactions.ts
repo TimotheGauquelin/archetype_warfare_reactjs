@@ -1,5 +1,9 @@
-import { URL_BACK_TOGGLE_REGISTRATION, URL_BACK_TOGGLE_STREAM_BAR } from "../constant/urlsBack";
-import { URL_BACK_GET_CONFIG } from "../constant/urlsBack";
+import {
+  URL_BACK_TOGGLE_REGISTRATION,
+  URL_BACK_TOGGLE_REGISTRATION_REQUIRES_APPROVAL,
+  URL_BACK_TOGGLE_STREAM_BAR,
+  URL_BACK_GET_CONFIG,
+} from "../constant/urlsBack";
 import { api_aw_token } from "../api/api_aw_token";
 import api_aw from "../api/api_aw";
 import type { SiteConfig, SetStateCallback } from "../types";
@@ -78,6 +82,30 @@ export const toggleRegistration = async (
     setIsUpdating(false);
     const appError = handleApiError(error);
     logError(appError, 'toggleRegistration');
+    toast.error(getErrorMessage(appError));
+  } finally {
+    setIsUpdating(false);
+  }
+};
+
+/**
+ * Bascule la validation admin obligatoire à l'inscription
+ */
+export const toggleRegistrationRequiresApproval = async (
+  token: string,
+  setIsUpdating: SetIsUpdatingFunction,
+  toast: ToastFunction
+): Promise<void> => {
+  try {
+    setIsUpdating(true);
+    const response = await api_aw_token(token).put(URL_BACK_TOGGLE_REGISTRATION_REQUIRES_APPROVAL);
+    if (response.status === 200 && response.data?.message) {
+      toast.success(response.data.message);
+    }
+  } catch (error) {
+    setIsUpdating(false);
+    const appError = handleApiError(error);
+    logError(appError, 'toggleRegistrationRequiresApproval');
     toast.error(getErrorMessage(appError));
   } finally {
     setIsUpdating(false);

@@ -196,6 +196,7 @@ export interface UserSearchResponse extends PaginatedResponse<User> {}
 export interface SiteConfig {
   stream_banner_enabled?: boolean;
   registration_enabled?: boolean;
+  registration_requires_approval?: boolean;
   [key: string]: unknown;
 }
 

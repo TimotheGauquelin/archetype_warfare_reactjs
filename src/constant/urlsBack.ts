@@ -183,6 +183,7 @@ export const URL_BACK_REQUEST_NEW_PASSWORD = `/authenticate/request-new-password
 export const URL_BACK_GET_CONFIG = '/website-actions'
 export const URL_BACK_TOGGLE_STREAM_BAR = '/website-actions/stream-banner'
 export const URL_BACK_TOGGLE_REGISTRATION = '/website-actions/registration'
+export const URL_BACK_TOGGLE_REGISTRATION_REQUIRES_APPROVAL = '/website-actions/registration-requires-approval'
 
 // TOURNAMENTS
 export const URL_BACK_GET_CURRENT_TOURNAMENTS = '/tournaments/current';

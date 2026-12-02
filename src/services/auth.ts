@@ -180,6 +180,7 @@ export const requestNewPassword = async (
 export interface RegisterResult {
   success?: boolean;
   message?: string;
+  requiresApproval?: boolean;
   multipleErrors?: Record<string, string[]> | null;
 }
 
@@ -187,7 +188,11 @@ export const registerUser = async (userData: RegisterForm): Promise<RegisterResu
   try {
     const response = await api_aw.post(URL_BACK_REGISTER, userData);
     if (response.status === 201) {
-      return { success: true };
+      return {
+        success: true,
+        message: typeof response.data?.message === "string" ? response.data.message : undefined,
+        requiresApproval: response.data?.user?.is_active === false,
+      };
     }
     return { message: "Une erreur inattendue s'est produite." };
   } catch (error) {

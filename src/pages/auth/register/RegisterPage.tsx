@@ -77,7 +77,11 @@ const RegisterPage = () => {
     })
       .then((result) => {
         if (result.success) {
-          toast.success(t("auth.registerSuccess"));
+          toast.success(
+            result.requiresApproval === false
+              ? t("auth.registerSuccessActive")
+              : t("auth.registerSuccess")
+          );
           navigate(URL_FRONT_LOGIN);
         } else {
           setError({

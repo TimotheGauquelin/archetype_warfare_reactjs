@@ -54,6 +54,7 @@
     "acceptTermsLink": "termes et conditions",
     "acceptTermsSuffix": "du site",
     "registerSuccess": "Inscription réussie ! Vous recevrez un email lorsque votre compte sera activé",
+    "registerSuccessActive": "Inscription réussie ! Votre compte est actif, vous pouvez vous connecter",
     "registerError": "Une erreur s'est produite lors de l'inscription. Veuillez réessayer",
     "genericError": "Une erreur s'est produite",
     "passwordLostTitle": "Mot de passe oublié ?",
@@ -271,7 +272,7 @@
     "kpiArchetypes": "archétypes classés",
     "kpiMedals": "hauts-faits",
     "medalsRefresh": "Actualiser",
-    "medalsEmpty": "Aucun haut-fait pour le moment — continue à jouer !",
+    "medalsEmpty": "Aucun haut-fait pour le moment. Continue à jouer !",
     "medalsLockedTitle": "À débloquer",
     "medalsEarnedAt": "Obtenue le {{date}}",
     "medalCategory": {
@@ -399,7 +400,7 @@
     "illegalCardsWarning": "⚠️ {{count}} carte(s) ne sont plus jouables dans ce deck (appartenance à un autre archétype). Retirez-les avant de sauvegarder.",
     "cannotSaveIllegalCards": "Impossible d'enregistrer le deck : retirez d'abord les cartes qui appartiennent à un autre archétype.",
     "cardNotLegalForDeck": "Cette carte n'est pas jouable dans ce deck : elle appartient à un autre archétype. Cliquez pour retirer.",
-    "cardNotLegalForDeckNamed": "Non jouable ici — appartient à : {{name}}. Cliquez pour retirer.",
+    "cardNotLegalForDeckNamed": "Non jouable ici. Appartient à : {{name}}. Cliquez pour retirer.",
     "cardNotLegalBadge": "Autre archétype",
     "creatingDeck": "Création en cours...",
     "deletingDeck": "Suppression en cours...",
@@ -579,12 +580,17 @@
       }
     },
     "visionResult": "Timing, ressources, lecture : le cerveau et l'amusement avant le portefeuille",
-    "rulesFullLink": "Voir les règles complètes du format",
+    "rulesFullLinkBefore": "Pour en savoir plus sur les termes propres à Archetype Battle et savoir comment fonctionne le site, dirigez-vous vers le",
+    "rulesFullLink": "Glossaire",
     "ctaTitle": "Prêts à rejoindre l'arène ?",
     "ctaText": "Explorez les archétypes, choisissez votre camp et imposez votre style. Ici, la victoire se gagne par la maîtrise et la réflexion.",
     "ctaButton": "Explorer les archétypes"
   },
   "rules": {
+    "archetypeTitle": "Archétype",
+    "archetypeIntro": "Un **archétype** est une famille de cartes qui possèdent une **synergie** entre elles. Très souvent, elles ont un **nom commun** ou sont considérées comme telles (exemple : les **Chevaliers Fantômes** n'ont pratiquement que des cartes Chevaliers Fantômes, comme *Les Chevaliers Fantômes de la Cape Décomposée* ou *Épée du Brouillard des Chevaliers Fantômes*) et une **stratégie de jeu commune** (l'archétype Chevaliers Fantômes joue sur les invocations XYZ et sur le bannissement de cartes du cimetière pour activer des effets).",
+    "archetypeException": "Dans quelques cas, un archétype peut ne pas posséder de nom commun mais partager une stratégie commune (l'archétype **Apophis** comporte des cartes Apophis, Serket, Temple du Roi et tourne autour du **contrôle de terrain** avec ses cartes pièges).",
+    "archetypeBattleBody": "Dans **Archetype Battle**, une carte peut entrer dans un archétype pour plusieurs raisons. La première, évoquée ci-dessus : un **mot commun** ou une **stratégie commune**. La seconde peut relever du **suivi du lore** et d'une **synergie complémentaire**. Exemple : l'archétype **Tri-Brigade** inclut la carte *Albaz le Déchu* car ce sont à la fois des cartes du lore de la Déchu et de la Vertueuse **et** sans être intrusive, Albaz permet d'invoquer *Rindbrumm*, un monstre lié aux Tri-Brigade sans être lui-même un Tri-Brigade.",
     "deckTitle": "Construction de deck",
     "deckIntro": "Chaque deck représente un seul camp : un **archétype**.",
     "deckItems": [
@@ -606,7 +612,7 @@
     "banlistCta": "consulter la banlist",
     "banlistBrowseAfter": "et trouver une carte générique ou des archétypes en ligne.",
     "seasonTitle": "Saisons et classements",
-    "seasonIntro": "Une saison regroupe **2 circuits indépendants** : le **circuit Tournois** et le **circuit Daily Quiz**. Vous pouvez suivre l'un ou l'autre sans incidence — ou les deux si vous voulez vous amuser davantage. Chaque circuit dispose de son propre classement :",
+    "seasonIntro": "Une saison regroupe **2 circuits indépendants** : le **circuit Tournois** et le **circuit Daily Quiz**. Vous pouvez suivre l'un ou l'autre sans incidence OU les deux si vous voulez vous amuser davantage. Chaque circuit dispose de son propre classement :",
     "seasonItems": [
       "**Circuit Tournois** : points issus des tournois officiels de la saison.",
       "**Circuit Daily Quiz** : points issus des défis quotidiens de la saison."
@@ -617,12 +623,12 @@
     "rankIntro": "Les **paliers de rang** progressent selon vos points de saison dans le **circuit Tournois** :",
     "rankItems": [
       "**Novice** — 0 pt (rang de départ)",
-      "**Bronze** — 5 pts (environ 2 matchs gagnés, hors bonus de podium)",
-      "**Argent** — 10 pts (environ 4 matchs gagnés, hors bonus de podium)",
-      "**Or** — 20 pts (environ 7 matchs gagnés, hors bonus de podium)",
-      "**Platine** — 35 pts (environ 12 matchs gagnés, hors bonus de podium)",
-      "**Diamant** — 50 pts (environ 17 matchs gagnés, hors bonus de podium)",
-      "**Master** — 100 pts (environ 34 matchs gagnés, hors bonus de podium)"
+      "**Bronze** — 5 pts (environ 2 matchs gagnés, hors bonus)",
+      "**Argent** — 10 pts (environ 4 matchs gagnés, hors bonus)",
+      "**Or** — 20 pts (environ 7 matchs gagnés, hors bonus)",
+      "**Platine** — 35 pts (environ 12 matchs gagnés, hors bonus)",
+      "**Diamant** — 50 pts (environ 17 matchs gagnés, hors bonus)",
+      "**Master** — 100 pts (environ 34 matchs gagnés, hors bonus)"
     ],
     "rankPointsIntro": "Voici **4 façons** de gagner des points :",
     "rankPointsItems": [
@@ -747,7 +753,7 @@
     ],
     "rightsContact": "Pour exercer ces droits, contactez-nous par email : timothegauquelin@gmail.com. Vous pouvez également adresser une réclamation à la CNIL.",
     "thirdTitle": "Transfert à des tiers",
-    "thirdBody": "Les données nécessaires au fonctionnement du site peuvent être traitées par des prestataires techniques (hébergement, emails, authentification tierce, stockage de fichiers). Aucun prestataire publicitaire (Google AdSense) ni de paiement en ligne (Stripe Checkout ou équivalent) n'est utilisé pour le moment. Si de tels services sont ajoutés ultérieurement, la présente page sera mise à jour et, le cas échéant, un recueil de consentement adapté sera mis en place.",
+    "thirdBody": "Les données nécessaires au fonctionnement du site peuvent être traitées par des prestataires techniques (hébergement, emails, authentification tierce, stockage de fichiers). Aucun prestataire publicitaire (Google AdSense) ni de paiement en ligne (Stripe Checkout ou équivalent) n'est utilisé pour le moment. Si de tels services sont ajoutés ultérieurement, la présente page sera mise à jour et le cas échéant, un recueil de consentement adapté sera mis en place.",
     "cookiesTitle": "2. Cookies et traceurs",
     "cookiesBody": "Le site utilise des cookies ou stockages techniques nécessaires au fonctionnement des services demandés, notamment pour gérer la session utilisateur et mémoriser certains choix de fonctionnement. Les traceurs strictement nécessaires à ces services ne nécessitent pas de consentement préalable. Aucune publicité tierce ni mesure publicitaire n'est déployée pour le moment.",
     "statsTitle": "3. Statistiques",
@@ -761,7 +767,7 @@
       "subtitle": "Une expérience Yu-Gi-Oh! réinventée : plus d'équilibre, plus de stratégie, plus de fun."
     },
     "rules": {
-      "title": "Règles et termes du format",
+      "title": "Glossaire",
       "subtitle": "Tout ce qu'il faut savoir pour jouer, progresser et briller sur Archetype Battle."
     },
     "archetypes": {
@@ -904,7 +910,7 @@
   },
   "quiz": {
     "englishComingSoonTitle": "Coming soon in English",
-    "englishComingSoonBody": "The quiz section is currently available in French only. An English version is coming soon — thanks for your patience!",
+    "englishComingSoonBody": "The quiz section is currently available in French only. An English version is coming soon. Thanks for your patience!",
     "hubTitle": "Quizz",
     "hubSubtitle": "Partie libre (tous thèmes ou par thème) et défi du jour",
     "seasonBlockTitle": "Quizz de la saison « {{season}} »",
@@ -1057,17 +1063,17 @@
     "summonerExpected": "Matériaux attendus :",
     "validateSummoner": "Valider les matériaux",
     "zoomHint": "Devinez la carte pendant que le zoom s'élargit. Chaque phase dure le même temps. Plus vous trouvez tôt, plus vous gagnez de points (3 → 2 → 1).",
-    "zoomPhase": "Phase {{phase}}/3 — {{points}} pt(s)",
+    "zoomPhase": "Phase {{phase}}/3 {{points}} pt(s)",
     "zoomPhaseTimer": "{{seconds}}s restantes dans cette phase",
     "zoomTotalTimer": "Total restant: {{seconds}}s / {{total}}s",
-    "zoomFullCard": "Carte complète — 1 pt",
+    "zoomFullCard": "Carte complète: 1 pt",
     "zoomAnswerLabel": "Nom de la carte",
     "zoomYourAnswer": "Vous avez répondu:",
     "zoomCorrectAnswer": "Vous avez répondu correctement:",
     "zoomExpected": "La bonne réponse était:",
     "validateZoom": "Valider",
     "hintLadderIntro": "Devinez la carte à partir des indices. Commencez au niveau Difficile (3 pts). Révéler un indice plus facile diminue les points gagnés.",
-    "hintLadderLevel": "Niveau {{level}} — {{points}} pt(s)",
+    "hintLadderLevel": "Niveau {{level}}: {{points}} pt(s)",
     "hintLadderLevels": {
       "hard": "Difficile",
       "medium": "Moyen",

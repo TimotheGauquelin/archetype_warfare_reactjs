@@ -2,7 +2,12 @@ import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'react-toastify';
 import AdminBodyHeader from '../../../components/pages/admin/AdminBodyHeader';
 import AdminStructure from '../adminLayout';
-import { getConfig, toggleStreamBar, toggleRegistration } from '../../../services/websiteactions';
+import {
+  getConfig,
+  toggleStreamBar,
+  toggleRegistration,
+  toggleRegistrationRequiresApproval,
+} from '../../../services/websiteactions';
 import { SwitchInput } from '../../../components/generic/form/SwitchInput';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../../redux/store';
@@ -23,7 +28,7 @@ const AdminOptions = () => {
     toggleStreamBar(token, setIsUpdating, toast).then(() => {
       getConfig(setConfig, setIsFetching);
     });
-  }, [token, isUpdating]);
+  }, [token, isUpdating, isAuthenticated]);
 
   const handleToggleRegistration = useCallback(() => {
     if (!isAuthenticated || isUpdating) return;
@@ -31,7 +36,15 @@ const AdminOptions = () => {
     toggleRegistration(token, setIsUpdating, toast).then(() => {
       getConfig(setConfig, setIsFetching);
     });
-  }, [token, isUpdating])
+  }, [token, isUpdating, isAuthenticated]);
+
+  const handleToggleRegistrationRequiresApproval = useCallback(() => {
+    if (!isAuthenticated || isUpdating) return;
+    setIsUpdating(true);
+    toggleRegistrationRequiresApproval(token, setIsUpdating, toast).then(() => {
+      getConfig(setConfig, setIsFetching);
+    });
+  }, [token, isUpdating, isAuthenticated]);
 
   if (isFetching) {
     return (
@@ -85,7 +98,7 @@ const AdminOptions = () => {
             />
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex items-center justify-between p-4 mb-2 bg-gray-50 rounded-lg border border-gray-200">
             <div className="flex flex-col">
               <label htmlFor="registration_enabled" className="text-sm font-medium text-gray-700 mb-1">
                 Autoriser les inscriptions
@@ -104,6 +117,30 @@ const AdminOptions = () => {
                   setConfig(value);
                 }
                 handleToggleRegistration();
+              }}
+              disabled={isUpdating}
+            />
+          </div>
+
+          <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex flex-col">
+              <label htmlFor="registration_requires_approval" className="text-sm font-medium text-gray-700 mb-1">
+                Validation admin à l'inscription
+              </label>
+              <p className="text-xs text-gray-500">
+                Si activé, les nouveaux comptes restent inactifs jusqu'à approbation. Sinon, ils sont actifs immédiatement (rôle User).
+              </p>
+            </div>
+            <SwitchInput
+              attribute="registration_requires_approval"
+              data={config}
+              setAction={(value) => {
+                if (typeof value === 'function') {
+                  setConfig(value);
+                } else {
+                  setConfig(value);
+                }
+                handleToggleRegistrationRequiresApproval();
               }}
               disabled={isUpdating}
             />
