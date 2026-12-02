@@ -42,6 +42,17 @@ const RulesPage = () => {
     >
       <div className="max-w-containerSize mx-auto w-full px-2">
         <PageContentBlock>
+          <RevealOnScroll as="section" className="rounded-xl bg-amber-50 p-6 shadow-sm">
+            <h2 className="text-2xl font-extrabold text-amber-800">
+              {t("rules.archetypeTitle")}
+            </h2>
+            <div className="mt-3 space-y-3 text-gray-800 leading-relaxed">
+              <p>{renderFormattedText(t("rules.archetypeIntro"))}</p>
+              <p>{renderFormattedText(t("rules.archetypeException"))}</p>
+              <p>{renderFormattedText(t("rules.archetypeBattleBody"))}</p>
+            </div>
+          </RevealOnScroll>
+
           <RevealOnScroll as="section" className="rounded-xl bg-indigo-50 p-6 shadow-sm">
             <h2 className="text-2xl font-extrabold text-indigo-700">
               {t("rules.deckTitle")}

@@ -11,7 +11,6 @@ import type { User } from "../../../types";
 import {
   URL_FRONT_HOME,
   URL_FRONT_ABOUT,
-  URL_FRONT_RULES,
   URL_FRONT_ARCHETYPES,
   URL_FRONT_BANLIST,
   URL_FRONT_ROAD_MAP,
@@ -82,10 +81,10 @@ describe("Header", () => {
       expect(homeLink!).toBeInTheDocument();
     });
 
-    it("renders navigation links: Concept, Rules, Archetypes, Banlist, Tournaments, Quizz, RoadMap", () => {
+    it("renders navigation links: Concept, Archetypes, Banlist, Tournaments, Quizz, RoadMap", () => {
       renderHeader();
       expect(screen.getByRole("link", { name: /Concept/i })).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: /^Règles$/i })).toBeInTheDocument();
+      expect(screen.queryByRole("link", { name: /^Règles$/i })).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Archetypes/i })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Banlist/i })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: /Tournois/i })).toBeInTheDocument();
@@ -96,7 +95,6 @@ describe("Header", () => {
     it("links have correct hrefs", () => {
       renderHeader();
       expect(screen.getByRole("link", { name: /Concept/i })).toHaveAttribute("href", URL_FRONT_ABOUT);
-      expect(screen.getByRole("link", { name: /^Règles$/i })).toHaveAttribute("href", URL_FRONT_RULES);
       expect(screen.getByRole("link", { name: /Archetypes/i })).toHaveAttribute("href", URL_FRONT_ARCHETYPES);
       expect(screen.getByRole("link", { name: /Banlist/i })).toHaveAttribute("href", URL_FRONT_BANLIST);
       expect(screen.getByRole("link", { name: /Tournois/i })).toHaveAttribute("href", URL_FRONT_TOURNAMENTS);

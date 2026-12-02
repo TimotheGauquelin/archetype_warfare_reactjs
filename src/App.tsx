@@ -15,7 +15,7 @@ import I18nLocaleSync from "./components/I18nLocaleSync";
 import Home from "./pages/Home";
 import {
   URL_FRONT_ABOUT,
-  URL_FRONT_RULES,
+  URL_FRONT_GLOSSARY,
   URL_FRONT_ADMIN_ARCHETYPE_ADD_FORM,
   URL_FRONT_ADMIN_ARCHETYPE_UPDATE_FORM,
   URL_FRONT_ADMIN_ARCHETYPES,
@@ -273,7 +273,8 @@ const AppContent: React.FC = () => {
             <Route path={URL_FRONT_ARCHETYPES} element={<ArchetypesPage />} />
             <Route path="/archetype/:slug" element={<ArchetypePage />} />
             <Route path={URL_FRONT_ABOUT} element={<ConceptPage />} />
-            <Route path={URL_FRONT_RULES} element={<RulesPage />} />
+            <Route path={URL_FRONT_GLOSSARY} element={<RulesPage />} />
+            <Route path="/rules" element={<Navigate to={URL_FRONT_GLOSSARY} replace />} />
             <Route path={URL_FRONT_DJINN} element={<DjinnPage />} />
             <Route path={URL_FRONT_BANLIST} element={<BanlistPage />} />
             <Route path={URL_FRONT_TOURNAMENTS} element={<TournamentsPage />} />

@@ -6,7 +6,6 @@ import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import {
   URL_FRONT_ABOUT,
-  URL_FRONT_RULES,
   URL_FRONT_ARCHETYPES,
   URL_FRONT_BANLIST,
   URL_FRONT_ROAD_MAP,
@@ -28,7 +27,6 @@ const HeaderMemo = memo(function Header() {
   const navBarComponent = useMemo(
     () => [
       { titleKey: "nav.concept", url: URL_FRONT_ABOUT },
-      { titleKey: "nav.rules", url: URL_FRONT_RULES },
       { titleKey: "nav.archetypes", url: URL_FRONT_ARCHETYPES },
       { titleKey: "nav.banlist", url: URL_FRONT_BANLIST },
       { titleKey: "nav.tournaments", url: URL_FRONT_TOURNAMENTS },
